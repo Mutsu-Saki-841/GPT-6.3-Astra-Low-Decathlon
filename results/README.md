@@ -24,7 +24,13 @@
 
 每类占 10%，同一类别中的题目等权。数学竞赛按 153 / 168 折算，机械题直接采用检查器总分 69.72，不能用已舍入的显示分相加替代。表格至多显示六位小数。评分细项原始数据见 [rubrics.json](rubrics.json)，字段 a、b 对应上述两位评委。
 
-[rankings.json](rankings.json) 保存 2026-12-12 定时榜插入 Low 后的模拟数据及 2026-12-09 不限时原榜。后者没有 Low 的作答。排名按一位小数同分并列。榜单原始来源与版本列于 [模拟全榜](模拟全榜.md) 和 [上游许可](Wendystar-MIT.txt)。
+## 榜单来源与模拟名次
+
+[十项全能官网](https://octathlon.wendystars.com/decathlon/)在 2026 年 12 月 15 日更新了定时榜和不限时榜。这里保存了当天的[定时成绩](official/scores.json)、[不限时成绩](official/unlimited.json)、[模型信息](official/models.json)与[题目权重](official/tasks.json)，供离线复核。上游许可见 [Wendystar-MIT.txt](Wendystar-MIT.txt)。
+
+[rankings.json](rankings.json) 含 26 组排名，分别为总榜、标准题榜、设计题榜、10 个类别榜和 13 张单题榜。定时榜在官网 33 位完赛者中加入本次 Low，不限时榜保留原有 16 位。名次按显示到一位小数的成绩计算，同分并列，后续跳过相应名次。Low 的总分显示为 81.3，模拟第 3 / 34 名。太阳雨渔港一题，DeepSeek V4.1 Flash 1214 得 82.4 分，高于 Low 的 78.1 分，因此 Low 从旧版第 13 名变为第 14 名。其他 12 道题的名次保持不变。
+
+同一批定时成绩分别按[订阅折算](../film/帕累托前沿-订阅.png)和 [API 标价](../film/帕累托前沿-API.png)比较费用，缺价的模型从对应图中省略。两图分别有 30 和 33 个有效点，Low 均在帕累托前沿上。具体模型与开销见[模拟全榜](模拟全榜.md)。
 
 在仓库根目录运行 `python results/verify.py` 可离线核对折算、费用、用量和排名，无需打分模型或第三方包。
 

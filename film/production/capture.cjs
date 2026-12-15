@@ -11,7 +11,7 @@ let p=await b.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});p
 let info=await p.evaluate(async portrait=>{
 window.portrait=portrait
 DATA.copy.armor[2][3]='API 等值按三类 token 分别计价，1 美元折 6.7133 元。订阅分摊＝本题 API 等值 × 24.70 ÷ 1,480.95，比例取自原榜 Astra。两项不相加，不含阅卷及制片。'
-DATA.copy.armor[3][2]='本轮只测首轮作答。不限时榜保留原榜 15 位，Low 没做不限时续答，不补零分。'
+DATA.copy.armor[3][2]='本轮只测首轮作答。不限时榜保留原榜 16 位，Low 没做不限时续答，不补零分。'
 await document.fonts.ready
 return {tasks:DATA.tasks.map(t=>({key:t.key,c:t.c,no:t.no,name:t.title,api:t.usd*6.7133,sub:t.usd*24.7/220.6,ms:t.ms,score:t.points,rank:DATA.base.tasks[t.key].find(r=>r.isLow).rank})),pages:preview.pages.map(({title,c,n,note})=>({title,c,n,note}))}
 },portrait)
@@ -96,7 +96,7 @@ o.push({x:Math.floor(a.x/2)*2,y:Math.floor(a.y/2)*2,w:Math.ceil(a.width/2)*2,h:5
 return o
 },i)
 await take(i,i,dur,{scroll:cfg})
-await p.setViewportSize({width:1920,height:2020});for(let [k,m] of cfg.entries()){
+await p.setViewportSize({width:1920,height:2200});for(let [k,m] of cfg.entries()){
 await p.evaluate(async ([k,m])=>{
 document.getElementById('stripe')?.remove()
 let list=document.querySelectorAll('main .list')[k].cloneNode(true);list.removeAttribute('style')
