@@ -1,0 +1,74 @@
+[
+  {
+    "preview": "frames/jelly-center-0.jpg",
+    "comparison": "extra-jelly-center-0.jpg",
+    "mean_abs_rgb": 0.0,
+    "fraction_pixels_over20": 0.0
+  },
+  {
+    "preview": "frames/jelly-center-14.jpg",
+    "comparison": "extra-jelly-center-28.jpg",
+    "mean_abs_rgb": 4.259902263374486e-05,
+    "fraction_pixels_over20": 0.0
+  },
+  {
+    "preview": "frames/jelly-center-28.jpg",
+    "comparison": "extra-jelly-center-56.jpg",
+    "mean_abs_rgb": 1.3503086419753087e-05,
+    "fraction_pixels_over20": 0.0
+  },
+  {
+    "preview": "frames/jelly-multi-0.jpg",
+    "comparison": "extra-jelly-multi-0.jpg",
+    "mean_abs_rgb": 0.0,
+    "fraction_pixels_over20": 0.0
+  },
+  {
+    "preview": "frames/jelly-multi-16.jpg",
+    "comparison": "extra-jelly-multi-32.jpg",
+    "mean_abs_rgb": 3.858024691358025e-06,
+    "fraction_pixels_over20": 0.0
+  },
+  {
+    "preview": "frames/jelly-multi-32.jpg",
+    "comparison": "extra-jelly-multi-64.jpg",
+    "mean_abs_rgb": 0.0,
+    "fraction_pixels_over20": 0.0
+  },
+  {
+    "preview": "frames/jelly-offset-0.jpg",
+    "comparison": "extra-jelly-offset-0.jpg",
+    "mean_abs_rgb": 0.0,
+    "fraction_pixels_over20": 0.0
+  },
+  {
+    "preview": "frames/jelly-offset-12.jpg",
+    "comparison": "extra-jelly-offset-24.jpg",
+    "mean_abs_rgb": 1.7843364197530866e-05,
+    "fraction_pixels_over20": 0.0
+  },
+  {
+    "preview": "frames/jelly-offset-24.jpg",
+    "comparison": "extra-jelly-offset-48.jpg",
+    "mean_abs_rgb": 5.4494598765432097e-05,
+    "fraction_pixels_over20": 0.0
+  },
+  {
+    "preview": "frames/tank-full-0.jpg",
+    "comparison": "extra-tank-full-0.jpg",
+    "mean_abs_rgb": 0.001247267232510288,
+    "fraction_pixels_over20": 0.0
+  },
+  {
+    "preview": "frames/tank-full-47.jpg",
+    "comparison": "extra-tank-full-94.jpg",
+    "mean_abs_rgb": 0.011128311471193416,
+    "fraction_pixels_over20": 0.0
+  },
+  {
+    "preview": "frames/tank-full-94.jpg",
+    "comparison": "extra-tank-full-188.jpg",
+    "mean_abs_rgb": 0.007824234825102881,
+    "fraction_pixels_over20": 0.0
+  }
+]

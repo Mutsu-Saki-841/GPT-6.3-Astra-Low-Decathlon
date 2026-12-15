@@ -1,0 +1,35 @@
+$BENCH\review\lean-20261215-135656\checks\Problem5.lean:32:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+$BENCH\review\lean-20261215-135656\checks\Problem5.lean:33:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+$BENCH\review\lean-20261215-135656\checks\Problem5.lean:39:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'problem5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'problem5' depends on axioms: [propext, Classical.choice, Quot.sound]
+problem5 : ∀ (n p r m : ℕ),
+  0 < n →
+    Squarefree n →
+      Nat.Prime r →
+        r = 2 ^ 2 ^ m + 1 →
+          Nat.Prime p →
+            p ∣ n →
+              p ≡ 1 [MOD r] →
+                (∀ (x : ℤ), ↑n ∣ ∑ d ∈ n.divisors, x ^ d - ↑(#n.divisors) * x) → ∀ d ∈ n.divisors, d ≡ 1 [MOD r]

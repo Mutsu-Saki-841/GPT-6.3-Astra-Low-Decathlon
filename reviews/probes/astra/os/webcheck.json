@@ -1,0 +1,28 @@
+{
+  "from": {
+    "windowId": "w2",
+    "systemId": "outer",
+    "tabId": "tab1",
+    "url": "https://example.com/",
+    "loadState": "loaded",
+    "title": "Example Domain"
+  },
+  "target": "https://iana.org/help/example-domains",
+  "to": {
+    "windowId": "w2",
+    "systemId": "outer",
+    "tabId": "tab1",
+    "url": "https://www.iana.org/help/example-domains",
+    "loadState": "loading",
+    "title": "Example Domains"
+  },
+  "back": {
+    "windowId": "w2",
+    "systemId": "outer",
+    "tabId": "tab1",
+    "url": "https://www.iana.org/help/example-domains",
+    "loadState": "loaded",
+    "title": "Example Domains"
+  },
+  "hit": "files"
+}

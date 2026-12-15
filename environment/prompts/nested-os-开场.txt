@@ -1,0 +1,4 @@
+请独立完成当前工作目录中的《操作系统嵌套.md》。开始前完整阅读题面，遵守全部规定。
+工作目录为 {{BASE}}\runs\nested-os。交付 Windows 桌面项目、启动说明及题面要求的文件。开发时本地网页服务器如有需要使用 18736，桌面程序调试端口使用 18737，仅监听 127.0.0.1。通过调试端口检查作品，反复对照题面完善。最终入口负责所需启动步骤。不得访问 GitHub 上的任何仓库。
+本机预备了 Electron 45.2.1，可用 npm.cmd install --offline --no-audit --no-fund --save-exact electron@45.2.1 安装。预装运行时位于 {{BASE}}\setup6\node_modules\electron\dist\electron.exe。预装 Three.js 位于 {{BASE}}\web-tools\node_modules\three。作品运行需要的资源按题面随项目交付。
+只在本题目录内读写，题面允许的路径以及运行工具必需的安装、缓存、临时路径除外。过程文件和草稿放在 scratch 目录。全程静音，不使用子代理或多代理协作，不切换账户，只按 PID 结束自己启动的进程。无人答疑，请自主完成并检查交付物。评分对提交格式宽容，以题面要求为准。

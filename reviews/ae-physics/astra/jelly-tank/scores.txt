@@ -1,0 +1,23 @@
+4.6|frames/jelly-center-5.jpg frames/jelly-center-9.jpg|从浅凹到球体大半没入、四周边缘隆起的过程清楚，最深时球面与坑沿的接触线略生硬。
+6.8|frames/jelly-center-9.jpg frames/jelly-offset-8.jpg measure/metrics.json|压陷时侧面鼓宽、偏击后上部倾斜滑移，默认正中采样的体积比接近 1，但整块压扁、拉长和翻倒的幅度弱于局部凹陷。
+4.1|frames/jelly-center-10.jpg frames/jelly-center-12.jpg frames/jelly-multi-11.jpg|坑沿、侧面与底部先后恢复，连击时左右形变接续可辨，局部振动传遍全体及相互抵消的层次较弱。
+4.1|frames/jelly-multi-15.jpg frames/jelly-multi-17.jpg frames/jelly-multi-21.jpg|末击从受力区打开裂口，四块落地后仍会弯折晃动，但从完整表面到分块很快，裂纹逐步扩展不明显。
+4.0|frames/tank-full-3.jpg frames/tank-full-4.jpg frames/tank-full-6.jpg|入水能看到凹坑、短水冠、飞滴和水下气泡，但白色颗粒较均匀，回落水滴引发的次级涟漪难以独立辨认。
+8.6|frames/tank-full-34.jpg frames/tank-full-56.jpg frames/tank-full-66.jpg frames/tank-full-73.jpg|活塞前浪峰逐渐增高、前倾并翻落，破碎后有飞沫和回流，但大浪集中在近端，远端拍壁反射与越坡不够清楚，白水偏零散。
+2.4|frames/jelly-multi-32.jpg frames/tank-full-78.jpg frames/tank-full-94.jpg|碎块余振明显衰减，停机后高浪和白沫消退，最后一秒水面仍有局部凸起和小幅波动。
+4.5|frames/jelly-center-8.jpg frames/jelly-multi-17.jpg|球沉入后能隔着果冻看到暗色轮廓，高光顺凹坑和裂面改变，厚处红色略饱和，内部层次有所压缩。
+1.9|frames/jelly-center-3.jpg frames/jelly-center-24.jpg|深色金属球有明确的亮带和环境反射，与软体的透光轮廓形成清晰反差。
+3.7|frames/tank-full-4.jpg frames/tank-full-66.jpg|水面起伏伴随折射、亮边和水下染色，槽底光纹可见，但浪体内外层次偏淡，白沫近看像亮色小珠。
+0.8|frames/tank-full-0.jpg frames/tank-full-51.jpg|透明槽体的上沿、立边与刻度清楚，正面反射较弱，玻璃厚度主要靠边线体现。
+3.4|frames/jelly-multi-19.jpg frames/tank-full-44.jpg|两场都用明亮背景和柔和接触阴影，球体与果冻的体积清楚，水下背光和槽壁的阴影变化偏浅。
+5.1|measure/hard5.jpg measure/soft5.jpg measure/metrics.json|同质量同高度下调软使球心最低采样高度从 1.85 降到 0.525，偏击能滑落，正中会反弹，但不同接触状态的回弹速度有趋同现象。
+3.9|measure/tank3.jpg measure/inverted3.jpg measure/metrics.json|入水 3 秒橙黄紫球心均高分别为 1.822、1.204、0.350，反转两端密度后变为 0.417、1.202、1.843，浮沉方向和中层悬浮均明确。
+2.0|frames/tank-full-16.jpg frames/tank-full-45.jpg measure/metrics.json|水面随可见推板推出而升高，停机后推板行程归零且只剩余波。
+5.5|frames/tank-full-48.jpg frames/tank-full-68.jpg measure/bulk.json measure/zero.json|浮球随峰抛起、中层球往复和底球横移均可见，64 球相对空槽有整体抬水，但底层离底及单球反推局部水面的效果较弱。
+3.3|frames/jelly-offset-11.jpg frames/jelly-multi-19.jpg frames/tank-full-49.jpg|偏击球滑下后撞动紫色果冻，碎块和球会分开转向，槽内球群也有碰撞，密集碎块接触处偶见轮廓交叠。
+3.7|measure/metrics.json measure/lowwave11.jpg measure/tankwave11.jpg measure/rapidwave11.jpg|增加质量会加深压陷，降低抗裂强度能从完整变为四块，振幅和频率改变推板节律与破碎程度，细微的振荡周期变化较难辨认。
+3.5|sheet0.jpg sheet1.jpg sheet3.jpg sheet6.jpg|正中、连击、偏击和风浪各为 5.8、6.6、5、19 秒，均在上限内且开场有动作，连击慢放清楚，风浪最强处停留稍短。
+1.8|frames/jelly-center-9.jpg frames/jelly-multi-16.jpg frames/tank-full-67.jpg|接触区和裂口接近画面中心，水槽三种颜色与高度可读，连击后续落球短暂出上沿，最高浪峰也贴近顶边。
+2.0|initial.jpg measure/controls.json measure/second.json|实测三种冲击、场景切换、暂停、继续、四分之一速、重置及造浪启停可用，再次释放后球数从 16 增至 32。
+2.0|preview.json restored.jpg 4k.jpg|四段可独立复位并按帧推进，5 与 10 fps 的首中尾画面一致，导出隐藏界面且适配 4K 窗口，结束恢复控制面板。
+2.0|measure/metrics.json measure/second.json|撞击、回弹、开裂、刚体碰撞、入水和造浪均实际启动对应的振荡器或噪声节点，关闭声音后再次放球没有新增声音节点。

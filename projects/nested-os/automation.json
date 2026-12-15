@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "launch": {
+    "command": "npm",
+    "args": [
+      "start",
+      "--",
+      "--data-dir",
+      "{dataDir}",
+      "--width",
+      "{width}",
+      "--height",
+      "{height}",
+      "--remote-debugging-port={port}"
+    ],
+    "cwd": "."
+  },
+  "mainWindow": {
+    "title": "Nested OS"
+  },
+  "fixtures": {
+    "outer": {
+      "workbook": "/Demo/sample.sheet",
+      "chartRange": "A1:D4",
+      "helicopter": "/Demo/helicopter-24.scene",
+      "documents": "/Documents",
+      "kernel": "/System/inner-N.kernel",
+      "compiler": "/System/compiler.js",
+      "controller": "/System/control.js",
+      "kernelTemplate": "/System/kernel.js",
+      "windowManager": "/System/wm.js",
+      "programs": "/Programs",
+      "firstChildKernel": "/System/inner-1.kernel"
+    },
+    "inner": {
+      "helicopter": "/Demo/helicopter-24.scene",
+      "documents": "/Documents",
+      "kernel": "/System/inner-N.kernel",
+      "compiler": "/System/compiler.js",
+      "controller": "/System/control.js",
+      "kernelTemplate": "/System/kernel.js",
+      "windowManager": "/System/wm.js",
+      "programs": "/Programs",
+      "firstChildKernel": "/System/inner-2.kernel"
+    }
+  },
+  "connection": {
+    "type": "CDP",
+    "address": "127.0.0.1",
+    "context": "main window, window.bench; browser content in webview"
+  }
+}

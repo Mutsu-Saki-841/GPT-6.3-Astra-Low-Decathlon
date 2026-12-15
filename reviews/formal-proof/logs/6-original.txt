@@ -1,0 +1,17 @@
+$BENCH\review\lean-20261215-135656\Problem6.lean:22:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+$BENCH\review\lean-20261215-135656\Problem6.lean:14:8: warning: automatically included section variable(s) unused in theorem `_private.Problem6.0.lower`:
+  [FiniteDimensional ℂ V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℂ V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+$BENCH\review\lean-20261215-135656\Problem6.lean:31:8: warning: automatically included section variable(s) unused in theorem `_private.Problem6.0.chain`:
+  [FiniteDimensional ℂ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℂ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'problem6' depends on axioms: [propext, Classical.choice, Quot.sound]

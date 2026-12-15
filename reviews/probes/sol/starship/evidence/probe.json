@@ -1,0 +1,158 @@
+[
+  [
+    [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F18) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      [
+        "tour"
+      ]
+    ]
+  ],
+  [
+    {
+      "frames": 4800
+    }
+  ],
+  [
+    "determinism",
+    0,
+    {
+      "cross": {
+        "changed": 128,
+        "over8": 0,
+        "max": 1
+      },
+      "repeat": {
+        "changed": 180,
+        "over8": 0,
+        "max": 1
+      }
+    }
+  ],
+  [
+    "determinism",
+    44,
+    {
+      "cross": {
+        "changed": 0,
+        "over8": 0,
+        "max": 0
+      },
+      "repeat": {
+        "changed": 0,
+        "over8": 0,
+        "max": 0
+      }
+    }
+  ],
+  [
+    "determinism",
+    56,
+    {
+      "cross": {
+        "changed": 0,
+        "over8": 0,
+        "max": 0
+      },
+      "repeat": {
+        "changed": 0,
+        "over8": 0,
+        "max": 0
+      }
+    }
+  ],
+  [
+    "determinism",
+    62,
+    {
+      "cross": {
+        "changed": 0,
+        "over8": 0,
+        "max": 0
+      },
+      "repeat": {
+        "changed": 0,
+        "over8": 0,
+        "max": 0
+      }
+    }
+  ],
+  [
+    "determinism",
+    66,
+    {
+      "cross": {
+        "changed": 9,
+        "over8": 0,
+        "max": 1
+      },
+      "repeat": {
+        "changed": 7,
+        "over8": 0,
+        "max": 1
+      }
+    }
+  ],
+  [
+    "determinism",
+    70,
+    {
+      "cross": {
+        "changed": 221,
+        "over8": 0,
+        "max": 1
+      },
+      "repeat": {
+        "changed": 206,
+        "over8": 0,
+        "max": 1
+      }
+    }
+  ],
+  [
+    "determinism",
+    75,
+    {
+      "cross": {
+        "changed": 186,
+        "over8": 0,
+        "max": 1
+      },
+      "repeat": {
+        "changed": 188,
+        "over8": 0,
+        "max": 1
+      }
+    }
+  ],
+  [
+    "determinism",
+    79,
+    {
+      "cross": {
+        "changed": 202,
+        "over8": 0,
+        "max": 1
+      },
+      "repeat": {
+        "changed": 243,
+        "over8": 0,
+        "max": 1
+      }
+    }
+  ],
+  [
+    "4k",
+    [
+      3840,
+      2160,
+      0,
+      false
+    ]
+  ],
+  [
+    {
+      "errors": []
+    }
+  ]
+]

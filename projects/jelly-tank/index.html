@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>相态实验室 · Phase Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;color:#182845;font:14px "Microsoft YaHei",sans-serif;background:#dee8f4}canvas{display:block}header,footer,aside{position:absolute;display:flex;align-items:center}header,footer{left:3%;right:3%;justify-content:space-between}header{top:4%}footer{bottom:4%}
+b{font-size:20px;letter-spacing:1px}small{font:bold 11px Arial;letter-spacing:2px;color:#56708d}header div{display:flex;align-items:center;gap:12px}i{display:inline-block;background:#3162f7;width:30px;height:30px;border-radius:50% 50% 50% 10%;transform:rotate(-45deg);box-shadow:inset 6px 6px #74adff}
+nav,aside{background:#ffffffdf;box-shadow:0 10px 32px #24467912;border:1px solid white;border-radius:18px;padding:5px}
+nav{display:flex;gap:4px}button,select{cursor:pointer;border:none;border-radius:13px;padding:12px 18px;background:transparent;color:inherit;font:600 14px inherit;font-family:inherit;font-weight:600}button:hover,select:hover{background:#e1eafe}.on,button.on:hover{background:#275df5;color:white}aside{right:3%;top:50%;transform:translateY(-50%);width:246px;display:block;padding:22px}h3{margin:0 0 20px;font-size:17px}label{display:block;font-size:13px;margin:14px 0}output{float:right;font:bold 14px monospace;color:#275df5}input{width:100%;height:5px;margin:14px 0 5px;accent-color:#325ff5;cursor:pointer}aside nav{box-shadow:none;background:#eef3fb;padding:3px}aside button{flex:1;padding:11px 5px}#go{width:100%;margin-top:12px}#clock{font:14px monospace;margin:auto 12px;color:#506888}#info{position:absolute;left:4%;top:18%;pointer-events:none}h1{margin:6px 0;font-size:30px}#info small{color:#275df5}#sound{background:white}.clean main{display:none}@media(max-height:750px){aside{transform:translateY(-50%) scale(.86);transform-origin:right}#info{top:16%}}
+#sample{float:right;padding:5px 6px;color:#275df5;background:#edf2ff;font-size:12px}
+</style>
+<body><main><header><div><i></i><b>相态实验室</b><small>PHASE LAB</small></div><nav><button id="j">果冻冲击</button><button id="w">造浪水槽</button></nav><button id="sound">声音　关</button></header>
+<div id="info"><small id="tag"></small><h1 id="title"></h1></div><aside id="panel"></aside>
+<footer><nav><button id="play" class="on">▶　播放</button><button id="reset">↺　重置</button><button id="slow">0.25× 慢放</button><span id="clock"></span></nav>
+<nav><select id="demo"><option>01　正中单击</option><option>02　递进连击</option><option>03　偏心碰撞</option><option>04　水槽风浪</option></select><button id="start" class="on">播放演示</button></nav></footer></main>
+<script type=module src="./lab.js"></script></body></html>
+

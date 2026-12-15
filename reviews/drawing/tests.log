@@ -1,0 +1,23 @@
+test_reference (test_grading.GradingTests.test_reference)
+单件与五件装配参考自评满分 ... ok
+test_missing_and_bad_json (test_grading.GradingTests.test_missing_and_bad_json)
+缺文件、坏JSON及非UTF-8文件均为零分并有中文原因 ... ok
+test_failed_feature (test_grading.GradingTests.test_failed_feature)
+第k步失败严格按第k−1步实体计分和回放 ... ok
+test_translation (test_grading.GradingTests.test_translation)
+整体平移允许满分且找回同一反向平移 ... ok
+test_missing_assembly_part (test_grading.GradingTests.test_missing_assembly_part)
+装配缺件只损失该件的参考面，准确率仍为一 ... ok
+test_dual_tolerance_uses_strict_alignment_and_weighted_fs (test_grading.GradingTests.test_dual_tolerance_uses_strict_alignment_and_weighted_fs)
+宽容差复用窄容差平移，合成F而非合成P/R或按零件平均 ... ok
+test_two_mm_band_accepts_small_hole_location_error (test_grading.GradingTests.test_two_mm_band_accepts_small_hole_location_error)
+局部孔偏1mm时宽档改善，窄档仍扣分；仍按面等权 ... ok
+test_edge_finishes_and_partial_failure (test_grading.GradingTests.test_edge_finishes_and_partial_failure)
+三维倒圆、倒角为有效曲面；选棱歧义时保留上一步实体 ... ok
+test_oblique_hole_and_root_blend (test_grading.GradingTests.test_oblique_hole_and_root_blend)
+任意平面的斜孔和环面过渡可采样评分，不退化为正交孔 ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 16.125s
+
+OK

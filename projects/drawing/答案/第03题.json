@@ -1,0 +1,15 @@
+{"problem":"03","parts":[{"name":"1","features":[
+{"type":"extrude","plane":"XY","loops":[{"path":[{"p":[-12,-10],"r":2},[144,-10],[144,96],[-12,96]]}],"depth":12},
+{"type":"chamfer","edges":[[40,-10,0]],"distance":1},
+{"type":"extrude","plane":"XZ","loops":[{"path":[[0,12],[132,12],[132,42],[96,78],[0,78]]}],"depth":-86},
+{"type":"extrude","plane":"XZ","loops":[{"circle":[32,38],"d":34}],"depth":6},
+{"type":"extrude","plane":"XY","op":"cut","loops":[{"rect":[10,8,56,78]}],"depth":[12,68]},
+{"type":"extrude","plane":"XY","op":"cut","loops":[{"rect":[64,12,112,74]}],"depth":[12,48]},
+{"type":"extrude","plane":"XZ","op":"cut","loops":[{"circle":[32,38],"d":22}],"depth":[-10,7]},
+{"type":"extrude","plane":"XZ","op":"cut","loops":[{"circle":[84,30],"d":18}],"depth":[-90,-70]},
+{"type":"extrude","plane":"YZ","op":"cut","loops":[{"circle":[43,34],"d":18}],"depth":[55,65]},
+{"type":"extrude","plane":"XY","op":"cut","loops":[{"rect":[22,36,42,50]}],"depth":12},
+{"type":"hole","plane":"XY","origin":[0,0,78],"at":[[6,20],[6,66]],"d":5,"depth":16},
+{"type":"hole","plane":"XY","origin":[0,0,12],"at":[[-6,-4],[138,-4],[-6,90],[138,90]],"d":7,"through":true},
+{"type":"hole","plane":{"origin":[114,43,60],"normal":[1,0,1],"x_dir":[0,1,0]},"at":[0,0],"d":12,"depth":42}
+]}]}

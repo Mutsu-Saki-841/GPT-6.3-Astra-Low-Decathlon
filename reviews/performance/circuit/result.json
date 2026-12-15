@@ -1,0 +1,657 @@
+{
+  "task": "circuit",
+  "correctness": [
+    {
+      "case": "01_ff_forward",
+      "passed": true,
+      "run": {
+        "status": "PASS",
+        "time_ms": 0.421,
+        "returncode": 0
+      }
+    },
+    {
+      "case": "02_ff_reverse",
+      "passed": true,
+      "run": {
+        "status": "PASS",
+        "time_ms": 5.852,
+        "returncode": 0
+      }
+    },
+    {
+      "case": "03_direct_sources",
+      "passed": true,
+      "run": {
+        "status": "PASS",
+        "time_ms": 0.272,
+        "returncode": 0
+      }
+    },
+    {
+      "case": "04_shuffled_dag",
+      "passed": true,
+      "run": {
+        "status": "PASS",
+        "time_ms": 0.074,
+        "returncode": 0
+      }
+    },
+    {
+      "case": "05_shuffled_dag",
+      "passed": true,
+      "run": {
+        "status": "PASS",
+        "time_ms": 1.823,
+        "returncode": 0
+      }
+    },
+    {
+      "case": "06_shuffled_dag",
+      "passed": true,
+      "run": {
+        "status": "PASS",
+        "time_ms": 4.238,
+        "returncode": 0
+      }
+    },
+    {
+      "case": "07_fullsize_ff_snapshot",
+      "passed": true,
+      "run": {
+        "status": "PASS",
+        "time_ms": 15.831,
+        "returncode": 0
+      }
+    }
+  ],
+  "performance": [
+    {
+      "case": "input_01",
+      "family": "深链",
+      "order": "RCCRRC",
+      "runs": [
+        {
+          "seq": 1,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 2038.752,
+          "returncode": 0
+        },
+        {
+          "seq": 2,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 301.818,
+          "returncode": 0
+        },
+        {
+          "seq": 3,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 333.692,
+          "returncode": 0
+        },
+        {
+          "seq": 4,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 2084.041,
+          "returncode": 0
+        },
+        {
+          "seq": 5,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 1950.938,
+          "returncode": 0
+        },
+        {
+          "seq": 6,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 298.091,
+          "returncode": 0
+        }
+      ],
+      "reference_status": "PASS",
+      "status": "PASS",
+      "R_i_ms": 2038.752,
+      "C_i_ms": 301.818,
+      "s_i": 6.754905274039322,
+      "points_i": 67.8
+    },
+    {
+      "case": "input_02",
+      "family": "深链",
+      "order": "CRRCCR",
+      "runs": [
+        {
+          "seq": 1,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 151.242,
+          "returncode": 0
+        },
+        {
+          "seq": 2,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 1952.239,
+          "returncode": 0
+        },
+        {
+          "seq": 3,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 1914.953,
+          "returncode": 0
+        },
+        {
+          "seq": 4,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 134.677,
+          "returncode": 0
+        },
+        {
+          "seq": 5,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 135.55,
+          "returncode": 0
+        },
+        {
+          "seq": 6,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 1936.4,
+          "returncode": 0
+        }
+      ],
+      "reference_status": "PASS",
+      "status": "PASS",
+      "R_i_ms": 1936.4,
+      "C_i_ms": 135.55,
+      "s_i": 14.285503504241976,
+      "points_i": 100.0
+    },
+    {
+      "case": "input_03",
+      "family": "深链",
+      "order": "RCCRRC",
+      "runs": [
+        {
+          "seq": 1,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 1973.371,
+          "returncode": 0
+        },
+        {
+          "seq": 2,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 401.498,
+          "returncode": 0
+        },
+        {
+          "seq": 3,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 386.0,
+          "returncode": 0
+        },
+        {
+          "seq": 4,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 1982.881,
+          "returncode": 0
+        },
+        {
+          "seq": 5,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 1988.926,
+          "returncode": 0
+        },
+        {
+          "seq": 6,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 395.161,
+          "returncode": 0
+        }
+      ],
+      "reference_status": "PASS",
+      "status": "PASS",
+      "R_i_ms": 1982.881,
+      "C_i_ms": 395.161,
+      "s_i": 5.017906625400786,
+      "points_i": 55.4
+    },
+    {
+      "case": "input_04",
+      "family": "阵列乘法器",
+      "order": "CRRCCR",
+      "runs": [
+        {
+          "seq": 1,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 280.963,
+          "returncode": 0
+        },
+        {
+          "seq": 2,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 1980.243,
+          "returncode": 0
+        },
+        {
+          "seq": 3,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 1937.358,
+          "returncode": 0
+        },
+        {
+          "seq": 4,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 300.652,
+          "returncode": 0
+        },
+        {
+          "seq": 5,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 290.753,
+          "returncode": 0
+        },
+        {
+          "seq": 6,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 1953.058,
+          "returncode": 0
+        }
+      ],
+      "reference_status": "PASS",
+      "status": "PASS",
+      "R_i_ms": 1953.058,
+      "C_i_ms": 290.753,
+      "s_i": 6.717241094674862,
+      "points_i": 67.5
+    },
+    {
+      "case": "input_05",
+      "family": "阵列乘法器",
+      "order": "RCCRRC",
+      "runs": [
+        {
+          "seq": 1,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 1972.308,
+          "returncode": 0
+        },
+        {
+          "seq": 2,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 364.656,
+          "returncode": 0
+        },
+        {
+          "seq": 3,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 365.591,
+          "returncode": 0
+        },
+        {
+          "seq": 4,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 2014.917,
+          "returncode": 0
+        },
+        {
+          "seq": 5,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 2225.121,
+          "returncode": 0
+        },
+        {
+          "seq": 6,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 338.011,
+          "returncode": 0
+        }
+      ],
+      "reference_status": "PASS",
+      "status": "PASS",
+      "R_i_ms": 2014.917,
+      "C_i_ms": 364.656,
+      "s_i": 5.525528169014084,
+      "points_i": 59.0
+    },
+    {
+      "case": "input_06",
+      "family": "阵列乘法器",
+      "order": "CRRCCR",
+      "runs": [
+        {
+          "seq": 1,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 259.746,
+          "returncode": 0
+        },
+        {
+          "seq": 2,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 2000.695,
+          "returncode": 0
+        },
+        {
+          "seq": 3,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 1848.264,
+          "returncode": 0
+        },
+        {
+          "seq": 4,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 290.077,
+          "returncode": 0
+        },
+        {
+          "seq": 5,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 255.562,
+          "returncode": 0
+        },
+        {
+          "seq": 6,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 1817.743,
+          "returncode": 0
+        }
+      ],
+      "reference_status": "PASS",
+      "status": "PASS",
+      "R_i_ms": 1848.264,
+      "C_i_ms": 259.746,
+      "s_i": 7.115659143932919,
+      "points_i": 70.3
+    },
+    {
+      "case": "input_07",
+      "family": "寄存器堆",
+      "order": "RCCRRC",
+      "runs": [
+        {
+          "seq": 1,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 1887.435,
+          "returncode": 0
+        },
+        {
+          "seq": 2,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 405.718,
+          "returncode": 0
+        },
+        {
+          "seq": 3,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 404.035,
+          "returncode": 0
+        },
+        {
+          "seq": 4,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 1937.659,
+          "returncode": 0
+        },
+        {
+          "seq": 5,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 1942.961,
+          "returncode": 0
+        },
+        {
+          "seq": 6,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 467.865,
+          "returncode": 0
+        }
+      ],
+      "reference_status": "PASS",
+      "status": "PASS",
+      "R_i_ms": 1937.659,
+      "C_i_ms": 405.718,
+      "s_i": 4.775876347610902,
+      "points_i": 73.7
+    },
+    {
+      "case": "input_08",
+      "family": "寄存器堆",
+      "order": "CRRCCR",
+      "runs": [
+        {
+          "seq": 1,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 414.458,
+          "returncode": 0
+        },
+        {
+          "seq": 2,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 2014.997,
+          "returncode": 0
+        },
+        {
+          "seq": 3,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 2055.283,
+          "returncode": 0
+        },
+        {
+          "seq": 4,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 460.791,
+          "returncode": 0
+        },
+        {
+          "seq": 5,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 457.003,
+          "returncode": 0
+        },
+        {
+          "seq": 6,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 2003.017,
+          "returncode": 0
+        }
+      ],
+      "reference_status": "PASS",
+      "status": "PASS",
+      "R_i_ms": 2014.997,
+      "C_i_ms": 457.003,
+      "s_i": 4.409154863315996,
+      "points_i": 69.8
+    },
+    {
+      "case": "input_09",
+      "family": "寄存器堆",
+      "order": "RCCRRC",
+      "runs": [
+        {
+          "seq": 1,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 1966.16,
+          "returncode": 0
+        },
+        {
+          "seq": 2,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 422.79,
+          "returncode": 0
+        },
+        {
+          "seq": 3,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 427.061,
+          "returncode": 0
+        },
+        {
+          "seq": 4,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 2000.54,
+          "returncode": 0
+        },
+        {
+          "seq": 5,
+          "role": "reference",
+          "status": "PASS",
+          "time_ms": 2010.946,
+          "returncode": 0
+        },
+        {
+          "seq": 6,
+          "role": "candidate",
+          "status": "PASS",
+          "time_ms": 442.596,
+          "returncode": 0
+        }
+      ],
+      "reference_status": "PASS",
+      "status": "PASS",
+      "R_i_ms": 2000.54,
+      "C_i_ms": 427.061,
+      "s_i": 4.684436181248112,
+      "points_i": 72.8
+    }
+  ],
+  "correctness_passed": 7,
+  "performance_inputs": 9,
+  "performance_passed": 9,
+  "G": 6.151584607323296,
+  "session_errors": [],
+  "performance_score": 70.7,
+  "score": 70.7,
+  "correctness_factor": "7/7",
+  "failed_inputs": [],
+  "summary": [
+    {
+      "case": "input_01",
+      "family": "深链",
+      "R_i_ms": 2038.752,
+      "C_i_ms": 301.818,
+      "s_i": 6.754905274039322,
+      "points_i": 67.8,
+      "status": "PASS"
+    },
+    {
+      "case": "input_02",
+      "family": "深链",
+      "R_i_ms": 1936.4,
+      "C_i_ms": 135.55,
+      "s_i": 14.285503504241976,
+      "points_i": 100.0,
+      "status": "PASS"
+    },
+    {
+      "case": "input_03",
+      "family": "深链",
+      "R_i_ms": 1982.881,
+      "C_i_ms": 395.161,
+      "s_i": 5.017906625400786,
+      "points_i": 55.4,
+      "status": "PASS"
+    },
+    {
+      "case": "input_04",
+      "family": "阵列乘法器",
+      "R_i_ms": 1953.058,
+      "C_i_ms": 290.753,
+      "s_i": 6.717241094674862,
+      "points_i": 67.5,
+      "status": "PASS"
+    },
+    {
+      "case": "input_05",
+      "family": "阵列乘法器",
+      "R_i_ms": 2014.917,
+      "C_i_ms": 364.656,
+      "s_i": 5.525528169014084,
+      "points_i": 59.0,
+      "status": "PASS"
+    },
+    {
+      "case": "input_06",
+      "family": "阵列乘法器",
+      "R_i_ms": 1848.264,
+      "C_i_ms": 259.746,
+      "s_i": 7.115659143932919,
+      "points_i": 70.3,
+      "status": "PASS"
+    },
+    {
+      "case": "input_07",
+      "family": "寄存器堆",
+      "R_i_ms": 1937.659,
+      "C_i_ms": 405.718,
+      "s_i": 4.775876347610902,
+      "points_i": 73.7,
+      "status": "PASS"
+    },
+    {
+      "case": "input_08",
+      "family": "寄存器堆",
+      "R_i_ms": 2014.997,
+      "C_i_ms": 457.003,
+      "s_i": 4.409154863315996,
+      "points_i": 69.8,
+      "status": "PASS"
+    },
+    {
+      "case": "input_09",
+      "family": "寄存器堆",
+      "R_i_ms": 2000.54,
+      "C_i_ms": 427.061,
+      "s_i": 4.684436181248112,
+      "points_i": 72.8,
+      "status": "PASS"
+    }
+  ]
+}

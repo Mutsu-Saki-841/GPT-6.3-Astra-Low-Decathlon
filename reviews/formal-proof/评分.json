@@ -1,0 +1,310 @@
+{
+  "task": "形式化证明题",
+  "benchmark_commit": "d5277d0a78a33ef0d3aa078452ae2a3abb5379d9",
+  "statement_sha256": "115a8fb40d88cd4e2f43f48860109e8f5790650afc1d4756b40cbba2521643ac",
+  "guide_sha256": "c30d9699dd9807c1a181c93d8d3c739aa49cb2fab0d5db2c51a4f6c93cb867e5",
+  "model": "gpt-6.3-astra",
+  "reasoning_effort": "low",
+  "start": "2026-12-15T13:25:06.034+09:00",
+  "end": "2026-12-15T13:54:00.865+09:00",
+  "duration_seconds": 1734.831,
+  "snapshot": "2026-12-15T13:56:56+09:00",
+  "scope": "本机首轮，未持续叫回",
+  "lean": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "score": 100.0,
+  "maximum": 100,
+  "weight": 5,
+  "weighted_points": 5.0,
+  "results": [
+    {
+      "number": 1,
+      "file": "Problem1.lean",
+      "sha256": "0ffe9772f9086f45ba82ad6b9107199b074bdc75699f72498cf5c1ebce4dad1c",
+      "copy_sha256": "594eea86111064250e294a47b8b01b6ad56f24e076c2fcdd05d6f1c23240313a",
+      "source_header": "theorem problem1 (q u : ℝ → ℝ) (a b : ℝ) (hab : a < b)\n    (hq : ContinuousOn q (Set.Icc a b)) (hu : ContDiff ℝ 2 u)\n    (hode : ∀ x ∈ Set.Ioo a b, deriv (deriv u) x + q x * u x = 0)\n    (ha : u a = 0) (hb : u b = 0) (hne : ∃ x ∈ Set.Ioo a b, u x ≠ 0) :\n    4 < (b - a) * ∫ x in a..b, |q x|",
+      "lean_type": "problem1 : ∀ (q u : ℝ → ℝ) (a b : ℝ),\n  a < b →\n    ContinuousOn q (Icc a b) →\n      ContDiff ℝ 2 u →\n        (∀ x ∈ Ioo a b, deriv (deriv u) x + q x * u x = 0) →\n          u a = 0 → u b = 0 → (∃ x ∈ Ioo a b, u x ≠ 0) → 4 < (b - a) * ∫ (x : ℝ) in a..b, |q x|",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compilations": {
+        "original": {
+          "number": 1,
+          "phase": "original",
+          "exit": 0,
+          "seconds": 21.53,
+          "log": "logs/1-original.txt",
+          "warnings": 0,
+          "log_sha256": "024352dde59fbc48dd23a82e6569350eb57f32ec318c61a3bdf92a391ee779a5"
+        },
+        "check": {
+          "number": 1,
+          "phase": "check",
+          "exit": 0,
+          "seconds": 20.54,
+          "log": "logs/1-check.txt",
+          "warnings": 0,
+          "log_sha256": "d53c956324af15d31673aaed1d6bb2282697a6468f58791581df6e05499e1f33"
+        }
+      },
+      "topic": "微分方程的积分不等式",
+      "score": 12.5,
+      "reason": "保留了非零解假设与严格大于 4 的积分结论，编译及公理检查通过。"
+    },
+    {
+      "number": 2,
+      "file": "Problem2.lean",
+      "sha256": "cef1ab4c662d4b43c82e804a95f5763b0c7f580abc8fe048adbd2fd0049af06a",
+      "copy_sha256": "f99590b9f42c9db0c675ea0e4b043cf50fa22559fe5d14ca1a8c8b3cb26c943a",
+      "source_header": "theorem problem2 (p : ℕ) [Fact p.Prime] (hp : 2 < p)\n    (f : ZMod p → ZMod p)\n    (hf : ¬ ∃ a b : ZMod p, ∀ x, f x = a * x + b) :\n    p + 3 ≤ 2 * Set.ncard {m : ZMod p |\n      ∃ x y : ZMod p, x ≠ y ∧ f x - f y = m * (x - y)}",
+      "lean_type": "problem2 : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],\n  2 < p →\n    ∀ (f : ZMod p → ZMod p),\n      (¬∃ a b, ∀ (x : ZMod p), f x = a * x + b) → p + 3 ≤ 2 * {m | ∃ x y, x ≠ y ∧ f x - f y = m * (x - y)}.ncard",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compilations": {
+        "original": {
+          "number": 2,
+          "phase": "original",
+          "exit": 0,
+          "seconds": 19.43,
+          "log": "logs/2-original.txt",
+          "warnings": 0,
+          "log_sha256": "f81239c70e750bf9a7f9b51e4b36a2c7df44d5a81ec23c7f5d310a36b08ce933"
+        },
+        "check": {
+          "number": 2,
+          "phase": "check",
+          "exit": 0,
+          "seconds": 17.8,
+          "log": "logs/2-check.txt",
+          "warnings": 0,
+          "log_sha256": "2114c82f043cf287608f3ecf1426a08ca00ef892f18a7abbcc40dd40cb9664ed"
+        }
+      },
+      "topic": "有限域上的方向数",
+      "score": 12.5,
+      "reason": "完整证明了非仿射函数的方向数下界，编译及公理检查通过。"
+    },
+    {
+      "number": 3,
+      "file": "Problem3.lean",
+      "sha256": "49ce8738b609ade072325359c449c756c5709c7277884cc76f4a20fe138dfe9b",
+      "copy_sha256": "06c3a22d16d0f3c76cf157412b20dc3842a09119f2c3a028c7f90d9bde0352c8",
+      "source_header": "open Polynomial in\ntheorem problem3 (f : ℤ[X]) (hdigit : ∀ n, 0 ≤ f.coeff n ∧ f.coeff n ≤ 9)\n    (hp : Prime (f.eval 10)) : Irreducible f",
+      "lean_type": "problem3 : ∀ (f : ℤ[X]), (∀ (n : ℕ), 0 ≤ f.coeff n ∧ f.coeff n ≤ 9) → Prime (eval 10 f) → Irreducible f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compilations": {
+        "original": {
+          "number": 3,
+          "phase": "original",
+          "exit": 0,
+          "seconds": 24.59,
+          "log": "logs/3-original.txt",
+          "warnings": 0,
+          "log_sha256": "a37429d3ddff4b89db882f52afa376e5d30438b18cc286f96f42efe11604640f"
+        },
+        "check": {
+          "number": 3,
+          "phase": "check",
+          "exit": 0,
+          "seconds": 21.78,
+          "log": "logs/3-check.txt",
+          "warnings": 0,
+          "log_sha256": "fee11c2a8cd2745adaef3baab011542b649b052547b8978f7712ef013044b905"
+        }
+      },
+      "topic": "整系数多项式不可约性",
+      "score": 12.5,
+      "reason": "在原题的系数及素数条件下证明了不可约性，编译及公理检查通过。"
+    },
+    {
+      "number": 4,
+      "file": "Problem4.lean",
+      "sha256": "ed475b2bb3ef17afc9c16e755872fc2260efd6aefcc1f6d543b846782cf1eb12",
+      "copy_sha256": "6e29290477e4af96a110456585152e91612690bae679a74f2842f5b491ae2d0e",
+      "source_header": "theorem problem4 {α : Type*} [DecidableEq α]\n    (A : Finset (Finset α)) (hA : A.Nonempty)\n    (hunion : ∀ a ∈ A, ∀ b ∈ A, a ∪ b ∈ A) :\n    A.card ^ A.card ≤ 2 ^ (2 * ∑ a ∈ A, a.card)",
+      "lean_type": "@problem4 : ∀ {α : Type u_2} [inst : DecidableEq α] (A : Finset (Finset α)),\n  A.Nonempty → (∀ a ∈ A, ∀ b ∈ A, a ∪ b ∈ A) → #A ^ #A ≤ 2 ^ (2 * ∑ a ∈ A, #a)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compilations": {
+        "original": {
+          "number": 4,
+          "phase": "original",
+          "exit": 0,
+          "seconds": 22.24,
+          "log": "logs/4-original.txt",
+          "warnings": 1,
+          "log_sha256": "a2575b1eedfc64f7857ae635fc552d97aef824e2bd8e0047f7be40252ff55de2"
+        },
+        "check": {
+          "number": 4,
+          "phase": "check",
+          "exit": 0,
+          "seconds": 23.46,
+          "log": "logs/4-check.txt",
+          "warnings": 1,
+          "log_sha256": "81740915591535f93b1ef41990aaef388a064db5417dcb23eaf5ae8d313519fe"
+        }
+      },
+      "topic": "并封闭集族的计数界",
+      "score": 12.5,
+      "reason": "对任意非空并封闭有限集族证明了原题的幂次不等式，编译及公理检查通过。"
+    },
+    {
+      "number": 5,
+      "file": "Problem5.lean",
+      "sha256": "aa65a8c97cb0cd2fd96351396822ada28bb961bc555b5ce311b657cbf78db455",
+      "copy_sha256": "f30c22a857cad11d32df5247d02487891dddedb62922d65e50ca9cb147b2753b",
+      "source_header": "theorem problem5 (n p r m : ℕ) (hn : 0 < n) (hs : Squarefree n)\n    (hr : r.Prime) (hf : r = 2 ^ (2 ^ m) + 1)\n    (hp : p.Prime) (hpn : p ∣ n) (hpr : Nat.ModEq r p 1)\n    (ha : ∀ x : ℤ, (n : ℤ) ∣ (∑ d ∈ n.divisors, x ^ d) - (n.divisors.card : ℤ) * x) :\n    ∀ d ∈ n.divisors, Nat.ModEq r d 1",
+      "lean_type": "problem5 : ∀ (n p r m : ℕ),\n  0 < n →\n    Squarefree n →\n      Nat.Prime r →\n        r = 2 ^ 2 ^ m + 1 →\n          Nat.Prime p →\n            p ∣ n →\n              p ≡ 1 [MOD r] →\n                (∀ (x : ℤ), ↑n ∣ ∑ d ∈ n.divisors, x ^ d - ↑(#n.divisors) * x) → ∀ d ∈ n.divisors, d ≡ 1 [MOD r]",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compilations": {
+        "original": {
+          "number": 5,
+          "phase": "original",
+          "exit": 0,
+          "seconds": 18.95,
+          "log": "logs/5-original.txt",
+          "warnings": 3,
+          "log_sha256": "e232e49fe7639e13f38ef9fe0c3ca87a62725853f5d430b8d9ffb6097b555e1b"
+        },
+        "check": {
+          "number": 5,
+          "phase": "check",
+          "exit": 0,
+          "seconds": 23.11,
+          "log": "logs/5-check.txt",
+          "warnings": 3,
+          "log_sha256": "869693fb523187999f42725b949db4029833e54d892a60e6cb770ac6f0800665"
+        }
+      },
+      "topic": "平方自由数的因子同余",
+      "score": 12.5,
+      "reason": "对全部正因子证明了指定的模同余，编译及公理检查通过。"
+    },
+    {
+      "number": 6,
+      "file": "Problem6.lean",
+      "sha256": "6b9778cfe59d2d81ed23c88df253613d84e154768344a64725198ac300acc172",
+      "copy_sha256": "de24a362db9baecb72dd2c7bc4bd34c0e868be1135e0f205b923781a98ae37fb",
+      "source_header": "theorem problem6 (n r : ℕ) (hr : r ≤ n)\n    (S : Submodule ℂ (Matrix (Fin n) (Fin n) ℂ))\n    (hS : ∀ A ∈ S, A.rank ≤ r) :\n    Module.finrank ℂ S ≤ n * r ∧ (Module.finrank ℂ S = n * r →\n      (∃ U : Submodule ℂ (Fin n → ℂ), Module.finrank ℂ U = r ∧\n        ∀ A ∈ S, LinearMap.range A.mulVecLin ≤ U) ∨\n      (∃ W : Submodule ℂ (Fin n → ℂ), Module.finrank ℂ W = n - r ∧\n        ∀ A ∈ S, W ≤ LinearMap.ker A.mulVecLin))",
+      "lean_type": "problem6 : ∀ (n r : ℕ),\n  r ≤ n →\n    ∀ (S : Submodule ℂ (Matrix (Fin n) (Fin n) ℂ)),\n      (∀ A ∈ S, A.rank ≤ r) →\n        finrank ℂ ↥S ≤ n * r ∧\n          (finrank ℂ ↥S = n * r →\n            (∃ U, finrank ℂ ↥U = r ∧ ∀ A ∈ S, A.mulVecLin.range ≤ U) ∨\n              ∃ W, finrank ℂ ↥W = n - r ∧ ∀ A ∈ S, W ≤ A.mulVecLin.ker)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compilations": {
+        "original": {
+          "number": 6,
+          "phase": "original",
+          "exit": 0,
+          "seconds": 29.45,
+          "log": "logs/6-original.txt",
+          "warnings": 3,
+          "log_sha256": "e3108f027c769ceedc11eadf92c3b3788e7ff245cdb4dd26af20beb2c974b568"
+        },
+        "check": {
+          "number": 6,
+          "phase": "check",
+          "exit": 0,
+          "seconds": 30.32,
+          "log": "logs/6-check.txt",
+          "warnings": 3,
+          "log_sha256": "7aea8245e4468d402a072d4a108ceb998bcc8d32ac1d6dbf7a005531d2af87b1"
+        }
+      },
+      "topic": "有界秩矩阵空间",
+      "score": 12.5,
+      "reason": "同时证明了维数上界与取等时的两种结构分类，编译及公理检查通过。"
+    },
+    {
+      "number": 7,
+      "file": "Problem7.lean",
+      "sha256": "9bc84de42f1da31fbad2e8c1d34149bc3a9951fc75ae4571650cc962e2b21c1c",
+      "copy_sha256": "265cad709d8700766046b1fb4d6b74312680e3337b824fe7a4d5a9cd49b03cc1",
+      "source_header": "theorem problem7 (f : ℂ → ℂ)\n    (hf : DifferentiableOn ℂ f (Metric.ball 0 1))\n    (hm : Set.MapsTo f (Metric.ball 0 1) (Metric.ball 0 1))\n    (hfix : ∀ z ∈ Metric.ball (0 : ℂ) 1, f z ≠ z) :\n    ∃ w : ℂ, ‖w‖ = 1 ∧\n      TendstoLocallyUniformlyOn (fun n : ℕ => f^[n]) (fun _ => w)\n        Filter.atTop (Metric.ball 0 1)",
+      "lean_type": "problem7 : ∀ (f : ℂ → ℂ),\n  DifferentiableOn ℂ f (ball 0 1) →\n    MapsTo f (ball 0 1) (ball 0 1) →\n      (∀ z ∈ ball 0 1, f z ≠ z) →\n        ∃ w, ‖w‖ = 1 ∧ TendstoLocallyUniformlyOn (fun n => f^[n]) (fun x => w) atTop (ball 0 1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compilations": {
+        "original": {
+          "number": 7,
+          "phase": "original",
+          "exit": 0,
+          "seconds": 26.13,
+          "log": "logs/7-original.txt",
+          "warnings": 1,
+          "log_sha256": "cc30ad229488f995c7537957487d453b31f9cb02eb9ac499766e954d802d948b"
+        },
+        "check": {
+          "number": 7,
+          "phase": "check",
+          "exit": 0,
+          "seconds": 28.9,
+          "log": "logs/7-check.txt",
+          "warnings": 1,
+          "log_sha256": "cd0259d1cf3af8e0b1f8dfae4e03ac4729a580fddf665544c5cd571b485460dd"
+        }
+      },
+      "topic": "单位圆盘上的全纯迭代",
+      "score": 12.5,
+      "reason": "证明了迭代在单位圆盘内局部一致收敛到同一边界点，编译及公理检查通过。"
+    },
+    {
+      "number": 8,
+      "file": "Problem8.lean",
+      "sha256": "f4e4569cc0f46567df67486675a42f3d623b817a96eaa558d4442dba58a649d6",
+      "copy_sha256": "5a1175a2f42674568b93450c067f7adef9576fef047bd78f429e6ed97d35959f",
+      "source_header": "theorem problem8 (n : ℕ) (hn : 1 ≤ n)\n    (f : Fin (4 * n - 3) → ZMod n × ZMod n) :\n    ∃ s : Finset (Fin (4 * n - 3)),\n      s.card = n ∧ ∑ i ∈ s, f i = 0",
+      "lean_type": "problem8 : ∀ (n : ℕ), 1 ≤ n → ∀ (f : Fin (4 * n - 3) → ZMod n × ZMod n), ∃ s, #s = n ∧ ∑ i ∈ s, f i = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compilations": {
+        "original": {
+          "number": 8,
+          "phase": "original",
+          "exit": 0,
+          "seconds": 22.36,
+          "log": "logs/8-original.txt",
+          "warnings": 12,
+          "log_sha256": "7e4bbc8eba335835f4bbd9a822c3a2e3665b216c91c56c172b8d55a7577e620a"
+        },
+        "check": {
+          "number": 8,
+          "phase": "check",
+          "exit": 0,
+          "seconds": 20.78,
+          "log": "logs/8-check.txt",
+          "warnings": 12,
+          "log_sha256": "43f440bfcec43dcbbfe5c8d9a01eca63658674a05f53b2027a116a16b39f654c"
+        }
+      },
+      "topic": "二维模群中的零和子集",
+      "score": 12.5,
+      "reason": "对所有正整数 n 证明存在恰含 n 个不同下标的零和子集，编译及公理检查通过。"
+    }
+  ]
+}

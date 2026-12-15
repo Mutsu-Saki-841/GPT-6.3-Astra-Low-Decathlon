@@ -1,0 +1,26 @@
+[
+  [
+    "ae-audio",
+    {
+      "osc": 4,
+      "buffer": 0,
+      "gain": 4
+    }
+  ],
+  [
+    "physics-audio",
+    {
+      "osc": 0,
+      "buffer": 0,
+      "gain": 0
+    }
+  ],
+  [
+    "physics-backward-same",
+    false
+  ],
+  [
+    "physics-3/60",
+    true
+  ]
+]

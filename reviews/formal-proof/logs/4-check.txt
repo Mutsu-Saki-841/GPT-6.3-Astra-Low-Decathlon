@@ -1,0 +1,11 @@
+$BENCH\review\lean-20261215-135656\checks\Problem4.lean:24:26: warning: This simp argument is unused:
+  f
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [smul_eq_mul, mul_zero, zero_add, e, log_div t.ne' (by norm_num : (2 : ℝ) ≠ 0)] at aux aux'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'problem4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'problem4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@problem4 : ∀ {α : Type u_2} [inst : DecidableEq α] (A : Finset (Finset α)),
+  A.Nonempty → (∀ a ∈ A, ∀ b ∈ A, a ∪ b ∈ A) → #A ^ #A ≤ 2 ^ (2 * ∑ a ∈ A, #a)

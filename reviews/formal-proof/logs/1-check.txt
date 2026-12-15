@@ -1,0 +1,8 @@
+'problem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'problem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+problem1 : ∀ (q u : ℝ → ℝ) (a b : ℝ),
+  a < b →
+    ContinuousOn q (Icc a b) →
+      ContDiff ℝ 2 u →
+        (∀ x ∈ Ioo a b, deriv (deriv u) x + q x * u x = 0) →
+          u a = 0 → u b = 0 → (∃ x ∈ Ioo a b, u x ≠ 0) → 4 < (b - a) * ∫ (x : ℝ) in a..b, |q x|

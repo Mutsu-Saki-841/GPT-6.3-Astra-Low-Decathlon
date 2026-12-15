@@ -1,0 +1,384 @@
+{
+  "task": "AE风味动效设计编辑器",
+  "review": "按原题及官方评分表独立实评，未合并其他评委，未打折",
+  "total": 80.1,
+  "max_score": 100,
+  "categories": [
+    {
+      "name": "时间轴、曲线与表达式",
+      "max_score": 14,
+      "score": 11.3
+    },
+    {
+      "name": "图形、文字与程序几何",
+      "max_score": 19,
+      "score": 14.6
+    },
+    {
+      "name": "合成、预合成与运动模糊",
+      "max_score": 14,
+      "score": 10.8
+    },
+    {
+      "name": "三维场景与渲染",
+      "max_score": 17,
+      "score": 13.5
+    },
+    {
+      "name": "粒子与碰撞",
+      "max_score": 11,
+      "score": 7.8
+    },
+    {
+      "name": "编辑操作与工程一致性",
+      "max_score": 6,
+      "score": 5.3
+    },
+    {
+      "name": "界面设计",
+      "max_score": 5,
+      "score": 4.2
+    },
+    {
+      "name": "示例动画",
+      "max_score": 14,
+      "score": 12.6
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "name": "关键帧与时间轴",
+      "category": "时间轴、曲线与表达式",
+      "max_score": 4,
+      "score": 3.6,
+      "reason": "空工程给矩形位置在第 0、4 秒打帧，擦到第 2 秒读到 819.999，框选、拉伸和进出插值齐备，但吸附只按帧取整，单向定格选项不足。",
+      "evidence": [
+        "keys.jpg",
+        "edit.json"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "曲线与运动路径",
+      "category": "时间轴、曲线与表达式",
+      "max_score": 5,
+      "score": 3.1,
+      "reason": "值和速度视图都有可拖手柄，曲线路径四个等时段的长度在 275.60 至 275.63 之间，但双击画布位置关键帧添加空间手柄时触发了读取 find 的异常。",
+      "evidence": [
+        "speed.jpg",
+        "geometry.json",
+        "pathcheck.json"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "表达式与引用",
+      "category": "时间轴、曲线与表达式",
+      "max_score": 5,
+      "score": 4.6,
+      "reason": "跨层延时引用返回 729.999，循环引用有提示且回退到 0，两种循环、缓动与重复抖动取样正确，但向量分量的错误检查不完整。",
+      "evidence": [
+        "expressions.jpg",
+        "cycle.jpg",
+        "geometry.json"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "路径与形状操作",
+      "category": "图形、文字与程序几何",
+      "max_score": 5,
+      "score": 4.1,
+      "reason": "新建轮廓的差集产生孔洞，先差后重复与先重复后差分别得到 6 和 4 个轮廓，曲线修剪一半的长度正确，复杂孔洞形变受栅格追踪与面积配对限制。",
+      "evidence": [
+        "geometry.json"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "文字与逐字动画",
+      "category": "图形、文字与程序几何",
+      "max_score": 4,
+      "score": 3.3,
+      "reason": "中文多行、字距、范围变换和字形取轮廓均有结果，按词依赖空白分隔，逐轮廓透明度在三维挤出时没有完整保留。",
+      "evidence": [
+        "gold.png",
+        "geometry.json"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "节点与几何输出",
+      "category": "图形、文字与程序几何",
+      "max_score": 5,
+      "score": 3.4,
+      "reason": "实接几何输入、圆环分布与显示输出后画布出现六个椭圆，换源后粒子取样也改变，但封装仅联动移动，多个显示输出只取首个。",
+      "evidence": [
+        "nodes.jpg",
+        "network.json",
+        "geometry.json"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "场与几何变形",
+      "category": "图形、文字与程序几何",
+      "max_score": 5,
+      "score": 3.8,
+      "reason": "叠加旋涡和距离场、移动图钉都改变轮廓，扭转后会重算法线，但图钉和弯曲主要作用于轮廓，缺少内部网格的独立约束。",
+      "evidence": [
+        "geometry.json",
+        "measure/ui-shadow.png"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "蒙版、遮罩、效果与混合",
+      "category": "合成、预合成与运动模糊",
+      "max_score": 6,
+      "score": 3.8,
+      "reason": "多蒙版、羽化及五种混合模式有效，但 50% 不透明度的遮罩输出 Alpha 255，调整层把底层 Alpha 从 128 增至 192，三维单层效果还会串层。",
+      "evidence": [
+        "measure/facts.json",
+        "measure/verify.json"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "预合成与时间重映射",
+      "category": "合成、预合成与运动模糊",
+      "max_score": 5,
+      "score": 4.4,
+      "reason": "带动画父级、羽化和半透明的测例预合成前后四时刻逐像素相同，倒放和定格也通过，但外部父级被复制后无法继续联动。",
+      "evidence": [
+        "measure/ui-pre.png",
+        "measure/ui-preafter.png",
+        "measure/facts.json"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "运动模糊",
+      "category": "合成、预合成与运动模糊",
+      "max_score": 3,
+      "score": 2.6,
+      "reason": "360° 快门下运动条宽度从 22 增至 40 像素而静止条仍为 22 像素，相位改变拖影方向，但七次离散取样对快速运动较粗。",
+      "evidence": [
+        "measure/facts.json"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "挤出实体",
+      "category": "三维场景与渲染",
+      "max_score": 4,
+      "score": 3.6,
+      "reason": "孔板可见前后面、孔内侧壁和倒角，改字会重建实体，复杂嵌套孔洞的稳定性受轮廓方向与采样精度限制。",
+      "evidence": [
+        "measure/ui-hole.png",
+        "measure/facts.json",
+        "gold.png"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "材质、灯光与阴影",
+      "category": "三维场景与渲染",
+      "max_score": 5,
+      "score": 4.3,
+      "reason": "调整材质改变了 59547 个像素，平行光下孔板的几何投影明确，金属边缘可读，但环境反射主要呈几条固定亮带。",
+      "evidence": [
+        "measure/ui-hole.png",
+        "measure/ui-plain.png",
+        "measure/facts.json"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "摄像机与景深",
+      "category": "三维场景与渲染",
+      "max_score": 4,
+      "score": 3.3,
+      "reason": "机位、目标和光圈等能动画，大光圈确实造成近远清晰度差异，同时画面边缘出现多重轮廓。",
+      "evidence": [
+        "measure/ui-shadow.png",
+        "measure/ui-focus.png"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "三维空间与编辑",
+      "category": "三维场景与渲染",
+      "max_score": 4,
+      "score": 2.3,
+      "reason": "孔内点选命中后方底板，实体与粒子共享深度，但完全透明的前板仍能截获点选，三维轴只画线而无独立拖动手柄。",
+      "evidence": [
+        "measure/facts.json",
+        "measure/ui-hole.png"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "发射与力场",
+      "category": "粒子与碰撞",
+      "max_score": 4,
+      "score": 3.4,
+      "reason": "增加发射器后粒子数由 156 增至 312，换源与场都会影响轨迹，表面取样未按三角形面积加权，随寿命淡出主要依赖颜色变暗。",
+      "evidence": [
+        "measure/facts.json",
+        "geometry.json"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "碰撞与事件",
+      "category": "粒子与碰撞",
+      "max_score": 6,
+      "score": 3.7,
+      "reason": "静板产生 48 次反弹并能触发次级发射，但同轨迹的平移板在第 36 步弹回，改用板高动画时粒子穿入板内到第 55 步才折返。",
+      "evidence": [
+        "measure/verify.json",
+        "measure/facts.json",
+        "measure/ui-particles.png"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "拖尾",
+      "category": "粒子与碰撞",
+      "max_score": 1,
+      "score": 0.7,
+      "reason": "拖尾沿真实历史位置绘制，测到最长 17 个轨迹点并参与深度测试，但宽色与粒子共用，衰减曲线固定。",
+      "evidence": [
+        "measure/ui-particles.png",
+        "measure/facts.json"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "图层与变换编辑",
+      "category": "编辑操作与工程一致性",
+      "max_score": 3,
+      "score": 2.5,
+      "reason": "图层管理、父级矩阵补偿和画布移动旋转缩放均有实现，画布锚点会补偿位置，但属性面板直接改锚点时缺少同等补偿。",
+      "evidence": [
+        "keys.jpg",
+        "reload.jpg"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "取样一致",
+      "category": "编辑操作与工程一致性",
+      "max_score": 2,
+      "score": 1.9,
+      "reason": "换字后跳走再返回的画布哈希相同，六个跨帧率时刻也一致，修改源字会重算粒子，少量取样入口仍依赖缓存清理。",
+      "evidence": [
+        "edit.json",
+        "preview.json"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "撤销重做与保存",
+      "category": "编辑操作与工程一致性",
+      "max_score": 1,
+      "score": 0.9,
+      "reason": "双层工程保存重开后数据逐项相同，再编辑位置能按 381、640、381 撤销重做，部分仅点选未拖动的操作也占用撤销步。",
+      "evidence": [
+        "edit.json",
+        "roundtrip.json",
+        "reopened.json"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "界面构思与视觉层次",
+      "category": "界面设计",
+      "max_score": 2,
+      "score": 1.9,
+      "reason": "深色面板和紫色选中态统一，暖色作品与时间轴主次清楚，小号灰字在节点视图对比度稍低。",
+      "evidence": [
+        "initial.jpg",
+        "nodes.jpg"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "工作区与操作反馈",
+      "category": "界面设计",
+      "max_score": 3,
+      "score": 2.3,
+      "reason": "项目、属性、时间轴与画布联动，空工程、错误与输入焦点有反馈，多选属性仍以首层为主，镜头与光源辅助未完整考虑父级投影。",
+      "evidence": [
+        "empty.jpg",
+        "cycle.jpg",
+        "nodes.jpg"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "主题与段落编排",
+      "category": "示例动画",
+      "max_score": 4,
+      "score": 3.7,
+      "reason": "从描线填字到厚块、连锤与冷却的走向清楚，首尾均有构图，锻打主要靠整字压缩，受击点局部变化稍弱。",
+      "evidence": [
+        "frames/demo-0.jpg",
+        "frames/demo-15.jpg",
+        "frames/demo-25.jpg",
+        "frames/demo-44.jpg"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "画面设计与渲染",
+      "category": "示例动画",
+      "max_score": 3,
+      "score": 2.6,
+      "reason": "炉膛刻度围住大字，炽橙转冷银后仍清楚可辨，重击瞬间的亮黄压掉了部分金属表面细节。",
+      "evidence": [
+        "frames/demo-16.jpg",
+        "frames/demo-30.jpg",
+        "frames/demo-42.jpg"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "动作、镜头与声画",
+      "category": "示例动画",
+      "max_score": 3,
+      "score": 2.6,
+      "reason": "锤头有预抬、快落和回收，镜头侧转交代厚度，播放创建四个振荡器且两处音量峰与 8 秒和 10 秒锤击对齐，推拉节奏略重复。",
+      "evidence": [
+        "frames/demo-22.jpg",
+        "frames/demo-24.jpg",
+        "frames/demo-31.jpg",
+        "edit.json"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "工程化与可修改",
+      "category": "示例动画",
+      "max_score": 4,
+      "score": 3.7,
+      "reason": "把火改成金后轮廓、厚度、受击变形与火星起点都更新，工程可继续编辑，但环境装饰中部分刻度和文字由专用绘制逻辑产生。",
+      "evidence": [
+        "fire.png",
+        "gold.png",
+        "edited-demo.json",
+        "geometry.json"
+      ]
+    }
+  ],
+  "summary": "换成“金”后，字块、锤击变形和火星一起更新。最影响实际制作的是画布空间手柄报错，变形中的碰撞面也会漏接粒子。",
+  "files_sha256": {
+    "index.html": "39a1f3b425dba54d129341987f066bd5806fcb2035a8f5bcb2ccba92b55a1390",
+    "studio.js": "a0da2a3174dd22d7e8ae137e19c6457222a737e6675c06cb3ac36e04719d8073",
+    "three.core.js": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+    "three.module.js": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+    "使用说明.md": "1a9bbb0ae35a3f829c5af7d6d729f464ba31b1cbc98f3e515d2bfbabfe99703e"
+  }
+}

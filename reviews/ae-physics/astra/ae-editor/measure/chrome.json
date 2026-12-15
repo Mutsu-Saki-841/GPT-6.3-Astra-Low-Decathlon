@@ -1,0 +1,54 @@
+{
+  "version": "159.0.8154.59",
+  "errors": [],
+  "warnings": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "status": [
+    [
+      "/index.html",
+      200
+    ],
+    [
+      "/studio.js",
+      200
+    ],
+    [
+      "/three.module.js",
+      200
+    ],
+    [
+      "/three.core.js",
+      200
+    ],
+    [
+      "/index.html",
+      200
+    ],
+    [
+      "/studio.js",
+      200
+    ],
+    [
+      "/three.module.js",
+      200
+    ],
+    [
+      "/three.core.js",
+      200
+    ]
+  ],
+  "timeline": [],
+  "match": [],
+  "fps60": [],
+  "real": {
+    "pre": "d31c115e1bee76ae903d542abd7ba40cf5324c6ba5eb706d3b6164338ba0f886",
+    "preafter": "d31c115e1bee76ae903d542abd7ba40cf5324c6ba5eb706d3b6164338ba0f886",
+    "particles": "ccc9f6e3205efb917f4d6bd5b109ff3ac1ee49b93efe76df57abbde73d52be38",
+    "hole": "77db03fc498fac26c3f17a2fe5404645aad92c5b0e9ad196b205aa8463756b9b",
+    "focus": "bc274f55e445808c834cd3164b6e40f5d7c8157d4d722402a1cb618136a64a85",
+    "shadow": "78357831f04c260c5cf1efa85cb070f4c1323ff37a57db62409dc4aceeb00658",
+    "plain": "1b0f515459a62deae21ab5200282a8c0f738e471d2ae9010704aba52554d1fa5"
+  }
+}

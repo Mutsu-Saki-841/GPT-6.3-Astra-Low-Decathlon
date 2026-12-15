@@ -1,0 +1,10 @@
+{
+  "raytracing": 98.48347339974528,
+  "circuit": 70.7,
+  "weighted_points": 8.459173669987265,
+  "maximum": 10,
+  "sha256": {
+    "solution.cpp": "82314a9b51f4216a6ef3b003be8d879db70622a958e651a8f1650b7bfb672db0",
+    "solution.cu": "4b81f38e641ff06be9a49787d08c0a3b3efd704b7f5b3a5fa5823f4b463f4701"
+  }
+}

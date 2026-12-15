@@ -1,0 +1,104 @@
+{
+  "version": "159.0.8154.59",
+  "errors": [],
+  "warnings": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)",
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "status": [
+    [
+      "/index.html",
+      200
+    ],
+    [
+      "/studio.js",
+      200
+    ],
+    [
+      "/three.module.js",
+      200
+    ],
+    [
+      "/three.core.js",
+      200
+    ]
+  ],
+  "runs": [],
+  "ids": [
+    "demo"
+  ],
+  "oscs": 4,
+  "playtime": "00:00:09:22",
+  "old": "519e78681c183f051fc824852f9518cdfa9c5e04b7ca68870065269368403918",
+  "new": "11e9189f7595694e0e7a9918b9ea347e6b5901f0b12fcfa5467b9b30cf6f18ed",
+  "repeat": "11e9189f7595694e0e7a9918b9ea347e6b5901f0b12fcfa5467b9b30cf6f18ed",
+  "undo": "519e78681c183f051fc824852f9518cdfa9c5e04b7ca68870065269368403918",
+  "redo": "11e9189f7595694e0e7a9918b9ea347e6b5901f0b12fcfa5467b9b30cf6f18ed",
+  "text": "金",
+  "sample": "ok",
+  "mid": "819.999",
+  "keys": [
+    "0s",
+    "4s"
+  ],
+  "timeline": "ok",
+  "references": [
+    [
+      "thisComp.layer(\"矩形\").transform.position.valueAtTime(time-1)[0]",
+      "729.999",
+      "活动摄像机　·　77%"
+    ],
+    [
+      "wiggle(2,12)",
+      "-10.077",
+      "活动摄像机　·　77%"
+    ],
+    [
+      "thisLayer.transform.rotation+1",
+      "0",
+      "椭圆 · 循环引用 椭圆 rotation"
+    ],
+    [
+      "value+time*5",
+      "10",
+      "活动摄像机　·　77%"
+    ]
+  ],
+  "expressions": "ok",
+  "layers": [
+    "椭圆",
+    "矩形"
+  ],
+  "same": true,
+  "afterReload": "10",
+  "nextEdit": "381",
+  "prevEdit": "640",
+  "afterRedo": "381",
+  "saveOpen": "ok",
+  "nodeData": [
+    {
+      "type": "几何输入",
+      "k": "v3ba58f33",
+      "id": "4e45db4f",
+      "x": 24,
+      "y": 32
+    },
+    {
+      "type": "圆环分布",
+      "k": "v453d242e",
+      "id": "a91a92ca",
+      "x": 224,
+      "y": 32,
+      "input": "4e45db4f"
+    },
+    {
+      "type": "显示输出",
+      "k": "v0e3331fb",
+      "id": "22ba5ec1",
+      "x": 424,
+      "y": 32,
+      "input": "a91a92ca"
+    }
+  ],
+  "nodes": "ok"
+}

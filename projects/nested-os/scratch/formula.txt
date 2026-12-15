@@ -1,0 +1,19 @@
+ let expr=t.slice(1).toUpperCase().replace(/\s+/g,''),i=0
+ function number(a){let x=val(a);if(String(x).startsWith('#'))throw Error(x);return Number(x)||0}
+ function ref(){let m=expr.slice(i).match(/^[A-Z]+\d+/);if(!m)throw Error('#REF!');i+=m[0].length;return m[0]}
+ function consume(x){if(expr.startsWith(x,i)){i+=x.length;return true}return false}
+ function atom(){
+ if(consume('-'))return -atom()
+ if(consume('+'))return atom()
+ if(consume('(')){let n=sum();if(!consume(')'))throw Error('#REF!');return n}
+ if(consume('SUM(')){
+ let result=0
+ do{result+=sum()}while(consume(','))
+ if(!consume(')'))throw Error('#REF!')
+ return result}
+ if(/[A-Z]/.test(expr[i]||'')){let a=ref();return consume(':')?rect(a,ref()).flat().reduce((n,z)=>n+number(z),0):number(a)}
+ let m=expr.slice(i).match(/^(?:\d+(?:\.\d*)?|\.\d+)/);if(!m)throw Error('#REF!');i+=m[0].length;return +m[0]}
+ function product(){let n=atom();for(;;){if(consume('*'))n*=atom();else if(consume('/')){let d=atom();if(!d)throw Error('#DIV/0!');n/=d}else return n}}
+ function sum(){let n=product();for(;;){if(consume('+'))n+=product();else if(consume('-'))n-=product();else return n}}
+ let n=sum();if(i!=expr.length)throw Error('#REF!')
+

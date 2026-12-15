@@ -1,0 +1,631 @@
+#include <cstdio>
+#include <chrono>
+#include <cstdint>
+#include <vector>
+#include <algorithm>
+#include <array>
+#include <immintrin.h>
+#include <omp.h>
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+
+struct Circuit {
+    int I, F, G, O, M, T;
+    uint64_t seed;
+    std::vector<int> d;
+    std::vector<uint8_t> type;
+    std::vector<int> in0, in1, in2;
+    std::vector<int> out;
+};
+namespace {
+using namespace std;
+using U=uint64_t;
+constexpr U delta=0x9E3779B97F4A7C15ULL;
+inline U mix(U x){
+    U z=x+delta;
+    z=(z^(z>>30))*0xBF58476D1CE4E5B9ULL;
+    z=(z^(z>>27))*0x94D049BB133111EBULL;
+    return z^(z>>31);
+}
+// A literal is twice a node index plus its complement bit.
+struct Node {int a,b,s,op;};
+// Recognize arrays of full adders. Blocks only prescribe an order:
+// every gate, including tapped intermediate results, keeps its own semantics.
+struct Blocks {
+    struct Group{vector<int> inputs,seq;int cursor=0;};
+    vector<Group> groups;
+    vector<int> owner;
+    int width=0;
+    Blocks(const Circuit& c){
+        int base=c.F+c.I+2, n=base+c.G;
+        if(c.G<10000)return;
+        int num=count(c.type.begin(),c.type.end(),1);
+        if(num<c.G/8||count(c.type.begin(),c.type.end(),0)<c.G/3)return;
+        auto op=[&](int x){return x<base?-1:int(c.type[x-base]);};
+        auto a=[&](int x){return c.in0[x-base];};
+        auto b=[&](int x){return c.in1[x-base];};
+        vector<int> sum(n),prev(n),child(n);
+        for(int i=base;i<n;i++)if(op(i)==2)sum[a(i)]=i;
+        for(int i=base;i<n;i++)if(op(i)==1){
+            int u=a(i),v=b(i);
+            if(op(u)!=0||op(v)!=0)continue;
+            int h=a(v),z=b(v);
+            if(op(h)!=2||a(u)!=a(h)||b(u)!=b(h)||op(b(u))!=0)continue;
+            prev[i]=z;
+            child[z]=i;
+        }
+        vector<int> tops;
+        for(int i=base;i<n;i++)if(prev[i]&&!child[i]){
+            int x=a(a(i));
+            if(x&& !prev[x])continue;
+            if(x)child[x]=i;
+            tops.push_back(i);
+        }
+        owner.resize(n);
+        for(int top:tops)if(!child[top]){
+            int rows=0;
+            int cr[33][33],w=0;
+            int idx=top;
+            bool good=true;
+            while(idx&&rows<32){
+                int j=0,x=idx;
+                while(prev[x]&&j<32){cr[rows][j++]=x;x=prev[x];}
+                if(j<3||j>=32||op(x)!=0||(w&&w!=j+1)){good=false;break;}
+                cr[rows][j]=x;
+                w=j+1;
+                idx=a(a(idx));
+                if(idx&&!prev[idx]){good=false;break;}
+                rows++;
+            }
+            if(!good||rows!=w-1||idx)continue;
+            Group group;
+            auto& seq=group.seq;
+            seq.reserve(w*w*6);
+            int A[32],B[32];
+            auto pp=[&](int x,int k,int j){
+                if(op(x)!=0){good=false;return;}
+                if(!j||(!k&&j==1))A[k]=a(x);
+                if(!k||(!j&&k==1))B[j]=b(x);
+                if(A[k]!=a(x)||B[j]!=b(x))good=false;
+            };
+            int first=cr[rows-1][w-1];
+            pp(b(first),0,1);
+            for(int k=1;k<w;k++){
+                int x=cr[rows-1][w-k];
+                int y=k==1?a(x):a(a(x));
+                pp(y,k,0);seq.push_back(y);
+            }
+            for(int j=1;j<w&&good;j++){
+                for(int k=0;k<w;k++){
+                    int x=cr[rows-j][w-1-k];
+                    int p=k?b(a(x)):b(x);
+                    pp(p,k,j);
+                    if(j>1&&k<w-1){
+                        int up=cr[rows-j+1][w-2-k];
+                        int s=k?a(a(x)):a(x);
+                        if(op(s)!=2||a(s)!=a(b(up))||b(s)!=b(b(up)))good=false;
+                        sum[a(b(up))]=s;
+                    }
+                }
+            }
+            if(!good)continue;
+            for(int i=0;i<w;i++){group.inputs.push_back(A[i]);group.inputs.push_back(B[i]);}
+            auto cell=[&](int j,int k){
+                int x=cr[rows-j][w-1-k];
+                if(!k){seq.push_back(b(x));seq.push_back(x);return;}
+                int u=a(x),v=b(x),h=a(v),s=sum[h];
+                seq.push_back(b(u));
+                seq.push_back(h);seq.push_back(u);
+                if(s&&b(s)==b(v))seq.push_back(s);
+                seq.push_back(v);seq.push_back(x);
+            };
+            constexpr int strip=3;
+            for(int lo=1;lo<w;lo+=strip){
+                for(int col=0;col<w+strip-1;col++)
+                    for(int j=lo;j<min(w,lo+strip);j++){
+                        int k=col-(j-lo);
+                        if(k>=0&&k<w)cell(j,k);
+                    }
+            }
+            for(int x:seq)if(owner[x])good=false;
+            if(!good)continue;
+            width=w;
+            groups.push_back(std::move(group));
+            for(int x:groups.back().seq)owner[x]=groups.size();
+        }
+        if(groups.empty())owner.clear();
+    }
+};
+struct Graph {
+    int base;
+    vector<Node> nodes;
+    vector<int> roots;
+    Graph(const Circuit& c,bool group=true):base(2+c.I+c.F),nodes(base){
+        nodes.reserve(base+c.G);
+        vector<int> lit(base+c.G,-1);
+        lit[0]=0;lit[1]=1;
+        for(int j=2;j<base;++j) lit[j]=2*j;
+        vector<int> stack;
+        stack.reserve(c.G+4);
+        Circuit empty{}; Blocks plan(group?c:empty);
+        bool failed=false;
+        auto visit=[&](int x){
+            stack.push_back(x);
+            while(!stack.empty()){
+                int v=stack.back();
+                if(lit[v]>=0){stack.pop_back();continue;}
+                if(!plan.owner.empty()&&plan.owner[v]){
+                    auto& block=plan.groups[plan.owner[v]-1];
+                    if(block.cursor<0){failed=true;return;}
+                    if(block.cursor<(int)block.inputs.size()){
+                        int x=block.inputs[block.cursor++];
+                        if(lit[x]<0)stack.push_back(x);
+                        continue;
+                    }
+                    block.cursor=-1;
+                    for(int x:block.seq){
+                        int j=x-base;
+                        int a=lit[c.in0[j]],b=lit[c.in1[j]];
+                        if(a<0||b<0){failed=true;return;}
+                        lit[x]=make(a,b,0,c.type[j]);
+                    }
+                    stack.pop_back();
+                    continue;
+                }
+                int k=v-base,t=c.type[k];
+                int a=lit[c.in0[k]];
+                if(a<0){stack.push_back(c.in0[k]);continue;}
+                if(t==6){lit[v]=a^1;stack.pop_back();continue;}
+                int b=lit[c.in1[k]];
+                if(b<0){stack.push_back(c.in1[k]);continue;}
+                int s=0;
+                if(t==7){
+                    int r=lit[c.in2[k]];
+                    if(r<0){stack.push_back(c.in2[k]);continue;}
+                    s=a;a=b;b=r;
+                }
+                stack.pop_back();
+                lit[v]=make(a,b,s,t);
+            }
+            roots.push_back(lit[x]);
+        };
+        for(int x:c.d)if(!failed)visit(x);
+        for(int x:c.out)if(!failed)visit(x);
+        if(failed)*this=Graph(c,false);
+    }
+    int make(int a,int b,int s,int t){
+        int inv=0;
+        if(t==7){
+            if(s&1){swap(a,b);s^=1;}
+            if(!s||a==b)return a;
+            if((a^b)==1){b=s;t=2;}
+            else if(a<2||a/2==s/2){
+                if((a&1)==0){a=s;t=0;}else{a=s^1;t=1;}
+            }else if(b<2||b/2==s/2){
+                if((b<2?b:1^(b&1))==0){b=s^1;t=0;}else{b=s;t=1;}
+            }else{inv=a&1;a^=inv;b^=inv;}
+        }
+        if(t!=7){
+            s=0;
+            if(t>=3){inv=1;t-=3;}
+            if(t==1){t=0;a^=1;b^=1;inv^=1;}
+            if(t==2){inv^=(a^b)&1;a&=~1;b&=~1;}
+            if(a>b)swap(a,b);
+            if(t==2){
+                if(!a)return b^inv;
+                if(a==b)return inv;
+            }else{
+                if(!a||(a^b)==1)return inv;
+                if(a==1||a==b)return b^inv;
+            }
+        }
+        int id=nodes.size();
+        nodes.push_back({a,b,s,t});
+        return 2*id+inv;
+    }
+    void simplify(){
+        int n=nodes.size();
+        vector<int> rename(n),table(32768);
+        for(int j=0;j<base;j++)rename[j]=2*j;
+        auto lit=[&](int a){return rename[a>>1]^(a&1);};
+        int top=base;
+        for(int i=base;i<n;i++){
+            auto [aa,bb,ss,t]=nodes[i];
+            int a=lit(aa),b=lit(bb),s=lit(ss);
+            int inv=0;
+            if(t==7){
+                if(s&1){swap(a,b);s^=1;}
+                if(!s||a==b){rename[i]=a;continue;}
+                if((a^b)==1){b=s;t=2;}
+                else if(a<2||a/2==s/2){
+                    if(a&1){a=s;b^=1;inv=1;}else a=s;
+                    t=0;
+                }else if(b<2||b/2==s/2){
+                    if(b<2?b:1^(b&1)){b=s^1;a^=1;inv=1;}else b=s^1;
+                    t=0;
+                }else{inv=a&1;a^=inv;b^=inv;}
+            }
+            if(t!=7){
+                s=0;
+                if(t==2){inv^=(a^b)&1;a&=~1;b&=~1;}
+                if(a>b)swap(a,b);
+                if(t==2){
+                    if(!a){rename[i]=b^inv;continue;}
+                    if(a==b){rename[i]=inv;continue;}
+                    if(b/2>=base&&nodes[b/2].op==2){
+                        auto r=nodes[b/2];
+                        if(r.a==a||r.b==a){rename[i]=r.a^r.b^a^inv;continue;}
+                    }
+                }else{
+                    if(!a||(a^b)==1){rename[i]=inv;continue;}
+                    if(a==1||a==b){rename[i]=b^inv;continue;}
+                    if(b/2>=base&&nodes[b/2].op==0){
+                        auto r=nodes[b/2];
+                        if(r.a==a||r.b==a){
+                            if(!(b&1)){rename[i]=b^inv;continue;}
+                            b=r.a^r.b^a^1;
+                        }else if(r.a==(a^1)||r.b==(a^1)){
+                            rename[i]=((b&1)?a:0)^inv;continue;
+                        }
+                    }
+                }
+            }
+            unsigned h=(unsigned(a)*27644437u+unsigned(b)*123456789u+unsigned(s)*98571u+t*13245u)>>17;
+            int j=table[h];
+            if(!j||nodes[j].a!=a||nodes[j].b!=b||nodes[j].s!=s||nodes[j].op!=t){
+                j=top++;
+                nodes[j]={a,b,s,t};
+                table[h]=j;
+            }
+            rename[i]=2*j+inv;
+        }
+        nodes.resize(top);
+        for(int &r:roots)r=lit(r);
+    }
+    vector<int> counts()const{
+        vector<int> cnt(nodes.size());
+        for(int r:roots)cnt[r/2]++;
+        for(int i=(int)nodes.size()-1;i>=base;i--)if(cnt[i]){
+            auto [a,b,s,t]=nodes[i];
+            cnt[a/2]++;cnt[b/2]++;if(s)cnt[s/2]++;
+        }
+        return cnt;
+    }
+};
+
+// Portable bit-parallel evaluator, also used for small inputs.
+vector<U> generic(const Circuit& c,const Graph& g){
+    vector<U> ans(c.M);
+    #pragma omp parallel for num_threads(16) if(c.M>256)
+    for(int l=0;l<c.M;l+=64){
+        int n=min(c.M-l,64);
+        vector<U> mem(g.nodes.size()),next(c.F);
+        U state[64];
+        for(int j=0;j<n;++j)state[j]=mix(c.seed^(l+j));
+        auto get=[&](int a){return mem[a>>1]^U(-(a&1));};
+        for(int t=0;t<c.T;++t){
+            fill_n(mem.data()+2,c.I,0);
+            for(int j=0;j<n;++j){
+                U r=mix(state[j]);state[j]+=delta;
+                for(int i=0;i<c.I;++i)mem[2+i]|=((r>>i)&1)<<j;
+            }
+            for(int i=g.base;i<(int)g.nodes.size();i++){
+                auto [a,b,s,op]=g.nodes[i];
+                U x=get(a),y=get(b);
+                mem[i]=op==0?x&y:op==2?x^y:x^((x^y)&get(s));
+            }
+            for(int j=0;j<c.O;j++){
+                U h=mix(U(t)*c.O+j),x=get(g.roots[c.F+j]);
+                for(int i=0;i<n;i++)if(x>>i&1)ans[l+i]^=h;
+            }
+            for(int i=0;i<c.F;i++)next[i]=get(g.roots[i]);
+            copy(next.begin(),next.end(),mem.begin()+2+c.I);
+        }
+    }
+    return ans;
+}
+struct alignas(32) Word{U x[4];};
+inline void inputs(Word* p,U* state){
+    for(int k=0;k<4;k++){
+        U x[64];
+        for(int j=0;j<64;j++){x[j]=mix(state[j]);state[j]+=delta;}
+        state+=64;
+        U mask=0x5555555555555555ULL;
+        for(int d=1;d<64;d*=2){
+            for(int i=0;i<64;i=(i+d+1)&~d){
+                U v=((x[i]>>d)^x[i+d])&mask;
+                x[i]^=v<<d;x[i+d]^=v;
+            }
+            if(d<32)mask=~U(0)/((U(1)<<(2*d))+1);
+        }
+        for(int j=0;j<64;j++)p[j].x[k]=x[j];
+    }
+}
+inline void digest(U* ans,const Word* out,int t,int n){
+    for(int j=0;j<n;j++){
+        U h=mix(U(t)*n+j);
+        for(int k=0;k<4;k++){
+            U x=out[j].x[k];
+            for(int b=0;b<64;b++)ans[64*k+b]^=(-(x>>b&1))&h;
+        }
+    }
+}
+
+// Emit straight-line AVX2 code. RCX holds the signal array, RDX the next
+// state and output array. YMM13,14 are scratch and YMM15 is all ones.
+struct Reads {
+    struct Port {
+        int sel[8]={};
+        int lo,hi;
+    };
+    int w=0,depth=0,base=0;
+    vector<Port> ports;
+    static constexpr int tile=4;
+    vector<int> ends{0};
+    vector<int> sources;
+    Reads(Graph& g){
+        if(g.base<4162||g.nodes.size()<100000)return;
+        int freq[3]={};
+        for(auto [a,b,s,t]:g.nodes)if(t==7&&a>=132&&b<8324){
+            freq[0]+=b-a==32;freq[1]+=b-a==64;freq[2]+=b-a==128;
+        }
+        int best=max_element(freq,freq+3)-freq;
+        if(freq[best]<50000)return;
+        w=16<<best;depth=8-best;
+        base=g.base;
+        struct Key{int prior,sel,level,group;};
+        struct Row{int key,start;};
+        int n=g.nodes.size();
+        vector<Key> keys(2);
+        vector<int> hash(8192);
+        vector<Row> row(n);
+        for(int i=0;i<4096;i++)row[66+i]={1,i};
+        for(int i=base;i<n;i++){
+            auto [a,b,s,t]=g.nodes[i];
+            if(t!=7||(a|b)&1||s/2>=base)continue;
+            auto x=row[a/2],y=row[b/2];
+            if(!x.key||x.key!=y.key)continue;
+            int level=keys[x.key].level;
+            if(level>=depth||y.start-x.start!=(w<<level)||(x.start&(w<<level)))continue;
+            int h=(x.key*97+s*31)&8191;
+            while(hash[h]&&(keys[hash[h]].prior!=x.key||keys[hash[h]].sel!=s/2))h=(h+1)&8191;
+            if(!hash[h]){
+                if(keys.size()>=4096)return;
+                hash[h]=keys.size();keys.push_back({x.key,s/2,level+1,0});
+            }
+            row[i]={hash[h],x.start};
+        }
+        for(int i=2;i<(int)keys.size();i++)if(keys[i].level==depth){
+            Port p;
+            for(int h=i;h>1;h=keys[h].prior){
+                keys[h].group=ports.size()+1;
+                p.sel[keys[h].level-1]=keys[h].sel;
+            }
+            ports.push_back(p);
+        }
+        if(ports.empty())return;
+        vector<int> ren(n);
+        for(int i=0;i<base;i++)ren[i]=2*i;
+        vector<vector<int>> needed(ports.size());
+        auto add=[&](int a){
+            int k=a/2;
+            int q=keys[row[k].key].group;
+            if(q&&!ren[k]){needed[q-1].push_back(k);ren[k]=-1;}
+        };
+        for(int i=base;i<n;i++)if(!keys[row[i].key].group){
+            auto r=g.nodes[i];add(r.a);add(r.b);add(r.s);
+        }
+        for(int x:g.roots)add(x);
+        for(int off=0;off<w;off+=tile)for(int q=0;q<(int)ports.size();q++){
+            auto& port=ports[q];port.lo=sources.size();
+            for(int k:needed[q])if((row[k].start&(w-1)&-tile)==off){
+                ren[k]=2*(base+(int)sources.size());
+                int l=keys[row[k].key].level;
+                int first=row[k].start;
+                sources.push_back((4096-(8192>>l)+((first>>l)&-w))/w*tile+(first&(tile-1)));
+            }
+            ends.push_back(sources.size());
+        }
+        auto lit=[&](int a){return ren[a/2]^(a&1);};
+        vector<Node> nodes(base+sources.size());
+        g.base=nodes.size();
+        nodes.reserve(n);
+        for(int i=base;i<n;i++)if(!keys[row[i].key].group){
+            auto [a,b,s,t]=g.nodes[i];
+            ren[i]=2*nodes.size();
+            nodes.push_back({lit(a),lit(b),lit(s),t});
+        }
+        g.nodes.swap(nodes);
+        for(int &x:g.roots)x=lit(x);
+    }
+    template<int W,int K> void run(Word* data,Word* tmp)const{
+        using V=__m256i;
+        V* buf=(V*)tmp;
+        int ti=0;
+        for(int off=0;off<W;off+=K)
+        for(auto &port:ports){
+            V* src=(V*)(data+66+off),*dest=buf;
+            V sel=*(V*)(data+port.sel[0]);
+            for(int j=0;j<4096/W;j+=2){
+                #pragma GCC unroll 8
+                for(int k=0;k<K;k++){
+                    V a=src[j*W+k],b=src[(j+1)*W+k];
+                    dest[j/2*K+k]=a^((a^b)&sel);
+                }
+            }
+            src=dest;dest+=2048/W*K;
+            for(int l=1;l<depth;l++){
+                V sel=*(V*)(data+port.sel[l]);
+                for(int j=0;j<((4096/W*K)>>l);j+=K*2){
+                    #pragma GCC unroll 8
+                    for(int k=0;k<K;k++){
+                        V a=src[j+k],b=src[j+k+K];
+                        dest[j/2+k]=a^((a^b)&sel);
+                    }
+                }
+                src=dest;
+                dest+=(2048/W*K)>>l;
+            }
+            int stop=ends[++ti];
+            for(int j=ends[ti-1];j<stop;j++)data[base+j]=tmp[sources[j]];
+        }
+    }
+    void eval(Word* data,Word* tmp)const{
+        if(ports.empty())return;
+        if(w==16)run<16,tile>(data,tmp);
+        else if(w==32)run<32,tile>(data,tmp);
+        else run<64,tile>(data,tmp);
+    }
+};
+struct Program {
+    unsigned char *start=nullptr,*p=nullptr;
+    int size=0;
+    using Fn=void(*)(Word*,Word*);
+    Fn fn=nullptr;
+    ~Program(){if(start)VirtualFree(start,0,MEM_RELEASE);}
+    void byte(int x){*p++=(unsigned char)x;}
+    void dw(int x){__builtin_memcpy(p,&x,4);p+=4;}
+    static constexpr int And=0xdb,AndN=0xdf,Or=0xeb,Xor=0xef,Load=0x6f,Store=0x7f;
+    void inst(int op,int d,int x,int y,int base=1){
+        // Negative operands denote complemented slot indices (memory).
+        int v=((d<8)<<7)|((15-x)<<3)|5;
+        if(y<8){byte(0xc5);byte(v);}
+        else{byte(0xc4);byte((v&128)|0x41);byte(v&127);}
+        byte(op);
+        int md=(d&7)<<3;
+        if(y>=0)byte(192|md|(y&7));
+        else{
+            int disp=(~y)*32;
+            if(disp==0)byte(md|base);
+            else if(disp>=-128&&disp<=127){byte(64|md|base);byte(disp);}
+            else{byte(128|md|base);dw(disp);}
+        }
+    }
+    struct Info{int reg=-1,slot=-1,phase=0,next=0;};
+    struct Uses{int a,b,s;};
+    Program(const Graph& g){
+        int n=g.nodes.size();
+        start=p=(unsigned char*)VirtualAlloc(nullptr,128ull*(n+g.roots.size()+32),MEM_RESERVE|MEM_COMMIT,PAGE_READWRITE);
+        if(!p)return;
+        for(int i=6;i<16;i++)inst(Store,i,0,~i);
+        inst(0x76,15,15,15);
+        vector<Info> info(n);
+        vector<Uses> uses(n);
+        for(int i=0;i<g.base;i++)info[i].slot=i+16;
+        size=g.base+16;
+        for(int r:g.roots)info[r/2].next=n;
+        for(int i=n-1;i>=g.base;i--)if(info[i].next){
+            auto [a,b,s,t]=g.nodes[i];
+            uses[i]={info[a/2].next,info[b/2].next,info[s/2].next};
+            info[a/2].next=info[b/2].next=i;
+            if(s)info[s/2].next=i;
+        }
+        int owner[13]={};
+        int freeRegs=8191;
+        vector<int> pool;
+        auto release=[&](int x){
+            auto &f=info[x];
+            if(!f.next){
+                if(f.reg>=0)freeRegs|=1<<f.reg;
+                
+            }
+        };
+        auto allocate=[&](int i){
+            int r;
+            if(freeRegs){
+                r=__builtin_ctz(freeRegs);freeRegs^=1<<r;
+            }else{
+                r=0;
+                for(int j=1;j<13;j++)if(info[owner[j]].next>info[owner[r]].next)r=j;
+                Info& old=info[owner[r]];
+                if(old.slot<0){
+                    if(pool.empty())old.slot=size++;
+                    else{old.slot=pool.back();pool.pop_back();}
+                    inst(Store,r,0,~old.slot);
+                }
+                old.reg=-1;
+            }
+            owner[r]=i;
+            info[i].reg=r;
+            return r;
+        };
+        auto operand=[&](int a){auto &f=info[a];return f.reg>=0?f.reg:~f.slot;};
+        auto reg=[&](int x,int tmp){
+            if(x>=0)return x;
+            inst(Load,tmp,0,x);return tmp;
+        };
+        for(int i=g.base;i<n;i++)if(info[i].next){
+            auto [aa,bb,ss,t]=g.nodes[i];
+            int a=aa/2,b=bb/2,s=ss/2;
+            int x=operand(a),y=operand(b);
+            int u=(aa&1)^info[a].phase,v=(bb&1)^info[b].phase;
+            auto [na,nb,ns]=uses[i];
+            info[a].next=na;info[b].next=nb;
+            release(a);release(b);
+            if(s){
+                int z=operand(s),w=info[s].phase;
+                info[s].next=ns;release(s);
+                if(w){swap(x,y);swap(u,v);}
+                if(u!=v){
+                    inst(Xor,14,15,y);y=14;
+                }
+                x=reg(x,13);
+                inst(Xor,14,x,y);
+                inst(And,14,14,z);
+                int d=allocate(i);
+                inst(Xor,d,x,14);
+                info[i].phase=u;
+            }else{
+                int op;
+                if(t==2){op=Xor;info[i].phase=u^v;}
+                else if(u==v){op=u?Or:And;info[i].phase=u;}
+                else{op=AndN;if(v)swap(x,y);}
+                if(x<0&&y>=0&&op!=AndN)swap(x,y);
+                int d=allocate(i);
+                inst(op,d,reg(x,13),y);
+            }
+            for(int x:{a,b,s})if(x>=g.base&&!info[x].next&&info[x].slot>=0)pool.push_back(info[x].slot);
+        }
+        int k=0;
+        for(int r:g.roots){
+            int x=operand(r/2);
+            if((r&1)^info[r/2].phase){inst(Xor,13,15,x);x=13;}
+            inst(Store,reg(x,13),0,~k++,2);
+        }
+        for(int i=6;i<16;i++)inst(Load,i,0,~i);
+        byte(0xc5);byte(0xf8);byte(0x77);byte(0xc3);
+        DWORD prev;
+        if(VirtualProtect(start,p-start,PAGE_EXECUTE_READ,&prev)){
+            FlushInstructionCache(GetCurrentProcess(),start,p-start);
+            fn=(Fn)start;
+        }
+    }
+};
+}
+std::vector<uint64_t> simulate(const Circuit& c){
+    auto now=[](){return 1e-6*std::chrono::steady_clock::now().time_since_epoch().count();};
+    auto start=now();
+    Graph g(c);if(g.nodes.size()<0.8*c.G)g.simplify();
+    if(c.I!=64||c.M%256||c.G<1024)return generic(c,g);
+    auto t1=now();Reads read(g);auto t2=now();
+    Program prog(g);
+    if(!prog.fn)return generic(c,Graph(c));
+    auto t3=now();
+    fprintf(stderr,"graph %.1f read %.1f jit %.1f ports %d taps %d bytes %d slots %d\n",t1-start,t2-t1,t3-t2,int(read.ports.size()),int(read.sources.size()),int(prog.p-prog.start),prog.size);
+    std::vector<U> ans(c.M);
+    #pragma omp parallel for num_threads(16) schedule(static)
+    for(int m=0;m<c.M;m+=256){
+        std::vector<Word> tmp(4096),mem(prog.size),out(c.F+c.O);
+        double readtime=0,jtime=0;U state[256];
+        for(int j=0;j<256;j++)state[j]=mix(c.seed^(m+j));
+        for(int t=0;t<c.T;t++){
+            inputs(mem.data()+18,state);
+            double x=now();read.eval(mem.data()+16,tmp.data());
+            double y=now();readtime+=y-x;prog.fn(mem.data(),out.data());
+            jtime+=now()-y;digest(ans.data()+m,out.data()+c.F,t,c.O);
+            __builtin_memcpy(mem.data()+82,out.data(),c.F*sizeof(Word));
+        }if(!m)fprintf(stderr,"read %.2f jit %.2f total %.2f\\n",readtime,jtime,now()-t3);
+    }
+    return ans;
+}
+

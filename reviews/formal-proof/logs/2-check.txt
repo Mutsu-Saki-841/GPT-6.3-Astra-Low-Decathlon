@@ -1,0 +1,6 @@
+'problem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'problem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+problem2 : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  2 < p →
+    ∀ (f : ZMod p → ZMod p),
+      (¬∃ a b, ∀ (x : ZMod p), f x = a * x + b) → p + 3 ≤ 2 * {m | ∃ x y, x ≠ y ∧ f x - f y = m * (x - y)}.ncard

@@ -1,0 +1,70 @@
+[
+  [
+    "jelly-center",
+    {
+      "frames": 18
+    }
+  ],
+  [
+    "jelly-center",
+    0
+  ],
+  [
+    "jelly-center",
+    12
+  ],
+  [
+    "jelly-multi",
+    {
+      "frames": 20
+    }
+  ],
+  [
+    "jelly-multi",
+    0
+  ],
+  [
+    "jelly-multi",
+    12
+  ],
+  [
+    "jelly-offset",
+    {
+      "frames": 15
+    }
+  ],
+  [
+    "jelly-offset",
+    0
+  ],
+  [
+    "jelly-offset",
+    12
+  ],
+  [
+    "tank-full",
+    {
+      "frames": 57
+    }
+  ],
+  [
+    "tank-full",
+    0
+  ],
+  [
+    "tank-full",
+    12
+  ],
+  [
+    "tank-full",
+    24
+  ],
+  [
+    "tank-full",
+    36
+  ],
+  [
+    "tank-full",
+    48
+  ]
+]

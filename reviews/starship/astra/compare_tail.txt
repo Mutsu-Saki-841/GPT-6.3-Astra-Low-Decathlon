@@ -1,0 +1,16 @@
+const data=await p.evaluate(async()=>{
+const e=window.videoExport,c=document.querySelector('canvas'),gl=c.getContext('webgl2'),w=c.width,h=c.height;
+const snap=()=>{let a=new Uint8Array(4*w*h);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,a);return a};
+const pair=(x,y)=>{let n=0,over=0,mx=0,sum=0;for(let i=0;i<x.length;i+=4){
+let r=Math.abs(x[i]-y[i]),g=Math.abs(x[i+1]-y[i+1]),b=Math.abs(x[i+2]-y[i+2]),v=Math.max(r,g,b);mx=Math.max(mx,v);n+=v>0;over+=v>8;sum+=r+g+b}
+return {changed:n,over8:over,max:mx,mae:sum/(w*h*3)}};
+let run=e.runs[0],list=[0,1,4,9,18,35,52,62,88,101,134,156,166,178,191,195,202,209,210,219,231,239],s=[],d={w,h};
+await e.begin(run,{fps:3});
+for(let j=0;j<240;j++){await e.frame(j);if(list.includes(j))s.push(snap())}
+await e.begin(run,{fps:60});d.reset=pair(s[0],snap());d.cross=[];
+for(let [k,j] of list.entries()){await e.frame(j*20);let a=snap();d.cross.push({frame3:j,frame60:j*20,...pair(s[k],a)})}
+d.repeat=[];for(let j of [0,202,209,219,239]){await e.frame(j*20);let a=snap();await e.frame(3741);await e.frame(j*20);d.repeat.push({frame3:j,...pair(a,snap())})}
+let prev;d.seam=[];for(let j of [4797,4798,4799,0,1,2]){await e.frame(j);let a=snap();if(prev)d.seam.push({to:j,...pair(prev,a)});prev=a}
+e.end();return d});out('pixels.json',JSON.stringify(data,null,2));
+}finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,0 +1,8 @@
+$BENCH\review\lean-20261215-135656\checks\Problem7.lean:21:10: warning: `mul_lt_one_of_nonneg_of_lt_one_left` has been deprecated: No replacement, use constituent lemmas from proof.
+'problem7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'problem7' depends on axioms: [propext, Classical.choice, Quot.sound]
+problem7 : ∀ (f : ℂ → ℂ),
+  DifferentiableOn ℂ f (ball 0 1) →
+    MapsTo f (ball 0 1) (ball 0 1) →
+      (∀ z ∈ ball 0 1, f z ≠ z) →
+        ∃ w, ‖w‖ = 1 ∧ TendstoLocallyUniformlyOn (fun n => f^[n]) (fun x => w) atTop (ball 0 1)

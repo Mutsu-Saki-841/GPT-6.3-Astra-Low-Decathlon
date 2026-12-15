@@ -1,0 +1,13 @@
+window.verify=()=>{
+let R={}
+function init(){C=composition();C.w=640;C.h=360;P={name:'测例',comps:[C]};S=[];t=.5;cache.clear();lastCamera=null;settings=false}
+const pix=(ctx,x=320,y=180)=>Array.from(ctx.getImageData(x,y,1,1).data),get=(s=t)=>render(C,s)
+init()
+let ground=layer('三维几何','底',{pos:[320,300,0],depth:200,size:[500,24],bevel:0})
+let p=layer('粒子','单颗',{rate:60,pos:[320,100,0],speed:0,gravity:700,life:4,drag:0,bounce:1,secondary:0,width:5,trail:.25});p.collider=ground.id
+key(p,'rate',[0,60,'定格'],[1/60,0,'定格']);let test=()=>{cache.clear();let results=[];for(let i=0;i<70;i++){const a=emitterParts(p,i/60,C)[0];if(i%10===0||a.hit&&results.at(-1)?.hit!==true)results.push({i,pos:a.r.y,speed:a.v.y,hit:!!a.hit,plateTop:val(ground,'pos',i/60,C)[1]-val(ground,'size',i/60,C)[1]/2})}return results}
+key(ground,'pos',[0,[320,300,0],'线性'],[1,[320,200,0],'线性']);R.translate=test();ground.keys={};key(ground,'size',[0,[500,24],'线性'],[1,[500,224],'线性']);R.deform=test()
+init()
+let p1=layer('三维几何','甲',{pos:[190,180,0],fill:'#ff0000',size:[140,140]}),p2=layer('三维几何','乙',{pos:[450,180,0],fill:'#00ff00',size:[140,140]});let pixels=()=>{let ctx=get();return [pix(ctx,190),pix(ctx,450)]}
+R.none=pixels();p1.fx=[{k:'f',type:'亮度'}];p1.v.f=25;R.one=pixels();C.layers.reverse();R.reorder=pixels();
+return R}

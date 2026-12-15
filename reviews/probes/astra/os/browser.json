@@ -1,0 +1,46 @@
+{
+  "bili": [
+    [
+      "https://www.bilibili.com/zh-Hans",
+      "bilibili",
+      "loading"
+    ]
+  ],
+  "external": [
+    [
+      "https://example.com/",
+      "Example Domain",
+      "loaded"
+    ]
+  ],
+  "real": "Example Domain",
+  "link": [
+    [
+      "https://example.com/",
+      "Example Domain",
+      "loaded"
+    ]
+  ],
+  "back": [
+    [
+      "https://www.bilibili.com/zh-Hans",
+      "bilibili",
+      "loading"
+    ]
+  ],
+  "views": 2,
+  "failure": [
+    [
+      "https://www.bilibili.com/zh-Hans",
+      "bilibili",
+      "loaded"
+    ],
+    [
+      "http://127.0.0.1:1/",
+      null,
+      "失败 ERR_UNSAFE_PORT"
+    ]
+  ],
+  "after": 1,
+  "closed": 0
+}

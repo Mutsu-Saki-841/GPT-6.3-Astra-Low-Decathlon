@@ -1,0 +1,136 @@
+{
+  "a": [
+    [
+      "outer",
+      "inner-1"
+    ],
+    [
+      "outer",
+      "inner-1",
+      "inner-2"
+    ],
+    [
+      "outer",
+      "inner-1",
+      "inner-2",
+      "inner-3"
+    ]
+  ],
+  "bench": {
+    "systems": [
+      {
+        "id": "outer",
+        "parentId": null,
+        "name": "outer",
+        "state": "running",
+        "localState": "running"
+      },
+      {
+        "id": "inner-1",
+        "parentId": "outer",
+        "name": "inner-1",
+        "state": "running",
+        "localState": "running"
+      },
+      {
+        "id": "inner-2",
+        "parentId": "inner-1",
+        "name": "inner-2",
+        "state": "running",
+        "localState": "running"
+      },
+      {
+        "id": "inner-3",
+        "parentId": "inner-2",
+        "name": "inner-3",
+        "state": "running",
+        "localState": "running"
+      }
+    ],
+    "windows": [
+      {
+        "windowId": "w3",
+        "systemId": "outer",
+        "id": "w3",
+        "title": "inner-1　/　子系统",
+        "appId": "system",
+        "state": "normal"
+      },
+      {
+        "windowId": "w2",
+        "systemId": "inner-1",
+        "id": "w2",
+        "title": "场景播放器",
+        "appId": "player",
+        "state": "normal"
+      },
+      {
+        "windowId": "w8",
+        "systemId": "inner-1",
+        "id": "w8",
+        "title": "inner-2　/　子系统",
+        "appId": "system",
+        "state": "normal"
+      },
+      {
+        "windowId": "w2",
+        "systemId": "inner-2",
+        "id": "w2",
+        "title": "场景播放器",
+        "appId": "player",
+        "state": "normal"
+      },
+      {
+        "windowId": "w8",
+        "systemId": "inner-2",
+        "id": "w8",
+        "title": "inner-3　/　子系统",
+        "appId": "system",
+        "state": "normal"
+      },
+      {
+        "windowId": "w2",
+        "systemId": "inner-3",
+        "id": "w2",
+        "title": "场景播放器",
+        "appId": "player",
+        "state": "normal"
+      }
+    ],
+    "players": [
+      {
+        "windowId": "w2",
+        "systemId": "inner-1",
+        "position": 0,
+        "duration": 15,
+        "rate": 1,
+        "scene": "/Demo/helicopter-24.scene",
+        "frameTime": 0,
+        "state": "paused"
+      },
+      {
+        "windowId": "w2",
+        "systemId": "inner-2",
+        "position": 0,
+        "duration": 15,
+        "rate": 1,
+        "scene": "/Demo/helicopter-24.scene",
+        "frameTime": 0,
+        "state": "paused"
+      },
+      {
+        "windowId": "w2",
+        "systemId": "inner-3",
+        "position": 0,
+        "duration": 15,
+        "rate": 1,
+        "scene": "/Demo/helicopter-24.scene",
+        "frameTime": 0,
+        "state": "paused"
+      }
+    ],
+    "browsers": [],
+    "charts": [],
+    "projections": []
+  }
+}

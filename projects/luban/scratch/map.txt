@@ -1,0 +1,21 @@
+z2
+A...DA
+C...DC
+C.EEDC
+..A.DD
+..BBBBBB
+A....A
+z3
+A....A
+C..A.C
+CCE E.C
+..BEDD BB
+..BE.. B
+A..E.A
+z4
+AAAAAA
+C..A.C
+......
+..B...BB
+..BA...B
+AAAAAA

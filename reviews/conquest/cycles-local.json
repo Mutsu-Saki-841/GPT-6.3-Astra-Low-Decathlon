@@ -1,0 +1,89 @@
+{
+  "schema": "siege-cycle-calibration-v1",
+  "method": "QueryProcessCycleTime / GetProcessTimes(user+kernel)",
+  "interval_wall_ms": 500,
+  "samples_per_cpu": 3,
+  "memory_limit_bytes": 1073741824,
+  "cpus": {
+    "0": {
+      "cycles_per_ms": 2555504.384,
+      "samples": [
+        {
+          "cycles": 998243900,
+          "cpu_100ns": 3906250,
+          "cycles_per_ms": 2555504.384
+        },
+        {
+          "cycles": 1004527754,
+          "cpu_100ns": 3750000,
+          "cycles_per_ms": 2678740.6773333335
+        },
+        {
+          "cycles": 1039183787,
+          "cpu_100ns": 4687500,
+          "cycles_per_ms": 2216925.4122666665
+        }
+      ]
+    },
+    "1": {
+      "cycles_per_ms": 2300375.3536,
+      "samples": [
+        {
+          "cycles": 1078300947,
+          "cpu_100ns": 4687500,
+          "cycles_per_ms": 2300375.3536
+        },
+        {
+          "cycles": 884270524,
+          "cpu_100ns": 4218750,
+          "cycles_per_ms": 2096048.6494814814
+        },
+        {
+          "cycles": 950870187,
+          "cpu_100ns": 4062500,
+          "cycles_per_ms": 2340603.537230769
+        }
+      ]
+    },
+    "2": {
+      "cycles_per_ms": 2270914.7740689656,
+      "samples": [
+        {
+          "cycles": 955039585,
+          "cpu_100ns": 4531250,
+          "cycles_per_ms": 2107673.5668965518
+        },
+        {
+          "cycles": 1029008257,
+          "cpu_100ns": 4531250,
+          "cycles_per_ms": 2270914.7740689656
+        },
+        {
+          "cycles": 1047727184,
+          "cpu_100ns": 3593750,
+          "cycles_per_ms": 2915414.772869565
+        }
+      ]
+    },
+    "3": {
+      "cycles_per_ms": 2327393.0856296294,
+      "samples": [
+        {
+          "cycles": 937271301,
+          "cpu_100ns": 4062500,
+          "cycles_per_ms": 2307129.3563076924
+        },
+        {
+          "cycles": 1057690102,
+          "cpu_100ns": 4375000,
+          "cycles_per_ms": 2417577.376
+        },
+        {
+          "cycles": 981868958,
+          "cpu_100ns": 4218750,
+          "cycles_per_ms": 2327393.0856296294
+        }
+      ]
+    }
+  }
+}

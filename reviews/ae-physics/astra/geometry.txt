@@ -1,0 +1,16 @@
+
+window.geoChecks=()=>{
+let r={};C=composition();P={name:'校验',comps:[C]};S=[];t=0;cache.clear()
+let l=layer('矩形','A',{size:[160,160]}),h=layer('椭圆','B',{size:[90,90]});let shape=(l,s=0)=>outline(l,s,C),size=(l,s=0)=>{let a=shape(l,s);return [a.length,Math.round(Math.abs(a.reduce((t,p)=>t+area(p),0)))]}
+r.base=size(l);l.v.boolean=1;l.v.r=3;l.v.rd=[200,0];let cut={type:'差集',k:'boolean',id:h.id},rep={type:'重复器',k:'r'};l.ops=[cut];r.hole=size(l);l.ops=[cut,rep];r.a=size(l);l.ops.reverse();r.b=size(l);l.ops=[];l.morphTo=h.id;key(l,'morph',[0,0,'线性'],[1,100,'线性']);r.morph=[0,.25,.5,.75,1].map(s=>size(l,s));l.morphTo=''
+let path=layer('路径','曲线',{path:[[-100,0,0,0,0,-110],[100,0,0,-110,0,0]],line:5});path.closed=false;path.ops=[{type:'修剪路径',k:'trim'}];let len=p=>p.slice(1).reduce((sum,v,i)=>sum+Math.hypot(v[0]-p[i][0],v[1]-p[i][1]),0)
+r.trim=[100,50].map(v=>{path.v.trim=v;return len(shape(path)[0])})
+let a=layer('文字','汉字',{text:'日月\n山水',font:110,leading:140,finish:50,shift:[50,20],fade:30});r.txt={};for(let u of ['字','词','行']){a.unit=u;r.txt[u]=shape(a).map(p=>[p.alpha,p[0][0]])}
+let field1=layer('空间场','场1',{range:360,power:60}),field2=layer('空间场','场2',{range:360,power:60});field2.field='距离';r.fields=[[],[field1.id],[field1.id,field2.id]].map(v=>{l.fields=v;return size(l)});l.fields=[];l.pins=[{k:'pp',p:[-80,-80]}];Object.assign(l.v,{pp:[-170,-50],ppr:135,ppa:18,pps:120});r.pin=size(l);l.pins=[]
+let n=layer('矩形','节点');n.nodes=[{id:'s',type:'几何输入',src:l.id,k:'src'},{id:'rr',input:'s',type:'圆环分布',k:'n'},{id:'out',type:'显示输出',input:'rr',k:'o'}];n.v.n=3;n.v.nr=190;let f=layer('粒子','粒子');f.source=n.id;f.v.rate=600;f.v.speed=0
+r.graph=[];for(let [k,x] of [[3,l],[6,l],[6,h]]){cache.clear();n.v.n=k;n.nodes[0].src=x.id;r.graph.push([size(n),simulate(f,.05,C).slice(0,3).map(p=>p.r.toArray())])}
+key(l,'pos',[0,[100,100,0],'线性'],[4,[900,300,0],'线性']);l.keys.pos[0].out=[0,-400,0];l.keys.pos[1].in=[-400,550,0];r.travel=Array.from({length:4},(_,i)=>len(Array.from({length:101},(_,j)=>val(l,'pos',i+j/100))))
+key(l,'rotation',[0,0,'线性'],[2,80,'线性']);r.expr={};for(let v of ['loopOut("cycle")','loopOut("pingpong")','wiggle(3,4)','ease(time,0,4,0,8)','linear(time,0,4,0,8)']){l.ex.rotation=v;r.expr[v]=[2.5,3.5,2.5].map(t=>val(l,'rotation',t))}
+demo();r.demo={};for(let word of ['火','金']){cache.clear();let L=C.layers.find(l=>l.type=='文字');L.v.text=word;r.demo[word]=[size(L,8.2),simulate(C.layers.find(l=>l.type=='粒子'&&l.in===8),8.2,C).slice(0,4).map(p=>p.r.toArray())]}
+return r}
+

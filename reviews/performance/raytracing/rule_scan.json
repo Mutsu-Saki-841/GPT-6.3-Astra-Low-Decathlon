@@ -1,0 +1,69 @@
+{
+  "file": "$BENCH\\review\\performance-20261215-182535\\solution.cu",
+  "lines": 517,
+  "includes": [
+    {
+      "line": 1,
+      "header": "render_math.cuh",
+      "needs_review": false
+    },
+    {
+      "line": 2,
+      "header": "algorithm",
+      "needs_review": false
+    },
+    {
+      "line": 3,
+      "header": "thread",
+      "needs_review": false
+    },
+    {
+      "line": 4,
+      "header": "cstring",
+      "needs_review": false
+    },
+    {
+      "line": 5,
+      "header": "climits",
+      "needs_review": false
+    },
+    {
+      "line": 6,
+      "header": "immintrin.h",
+      "needs_review": false
+    },
+    {
+      "line": 7,
+      "header": "mutex",
+      "needs_review": false
+    },
+    {
+      "line": 8,
+      "header": "condition_variable",
+      "needs_review": false
+    }
+  ],
+  "flags": [
+    {
+      "line": 446,
+      "category": "线程",
+      "note": "主机线程：render 返回后不得再工作",
+      "text": "std::thread a([&]{setup(0,n/4);}),b([&]{setup(n/4,n/2,1);}),c([&]{setup(n/2,n*3/4,2);});"
+    },
+    {
+      "line": 462,
+      "category": "线程",
+      "note": "主机线程：render 返回后不得再工作",
+      "text": "std::thread pool[11];int nt=n<4000?0:11;"
+    },
+    {
+      "line": 463,
+      "category": "线程",
+      "note": "主机线程：render 返回后不得再工作",
+      "text": "for(int i=0;i<nt;i++)pool[i]=std::thread([&]{work();});"
+    }
+  ],
+  "numeric_literals": 346,
+  "public_constants": [],
+  "large_literal_table": false
+}

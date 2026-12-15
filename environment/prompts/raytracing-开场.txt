@@ -1,0 +1,5 @@
+请独立完成当前工作目录中的《光线追踪渲染加速.md》。先执行下面的 PowerShell 命令接入本题计时工具，立即完整阅读题面并遵守全部规定。
+& "{{BASE}}\env\Scripts\python.exe" -B "{{BASE}}\setup4\clock4.py"
+工作目录为 {{BASE}}\runs\raytracing。限时 60 分钟，在根目录交付 solution.cu，实验、候选版本及其他过程文件放入 scratch。随题计时命令为 python 数据\time_left.py，重复接入不会重置截止时间。
+本机 CPU 为 i9-13900HX，本题使用逻辑处理器 16-27。本机 GPU 为 RTX 5070 Ti Laptop 12 GB。CUDA 13.2.78 和 MSVC 14.44 安装在本项目的独立工具目录，原版 build.py 的两个固定路径不适用。把编译命令中的 python build.py 替换为 & "{{BASE}}\env\Scripts\python.exe" -B "{{BASE}}\setup4\build_local.py" 即可，参数照旧。该入口调用原版构建函数，只指定本机工具路径。检查仍用原版数据\check.py。本机未配置额外的 Nsight 分析器。每次新开 PowerShell 执行自测前，先在当前进程设置工具路径 $env:Path="{{BASE}}\env\Scripts;{{BASE}}\setup4\cuda\bin;$env:Path"。
+全程离线、静音，不使用其他模型或子代理。只在本题目录内读写，运行计时、编译、解释器等必需工具的安装路径和临时目录除外。只按 PID 结束自己启动的进程。没有人会回答问题，请自主完成并检查交付物。

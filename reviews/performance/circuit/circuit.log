@@ -1,0 +1,62 @@
+correctness/01_ff_forward: PASS
+correctness/02_ff_reverse: PASS
+correctness/03_direct_sources: PASS
+correctness/04_shuffled_dag: PASS
+correctness/05_shuffled_dag: PASS
+correctness/06_shuffled_dag: PASS
+correctness/07_fullsize_ff_snapshot: PASS
+input_01 #1 reference: PASS 2038.752 ms
+input_01 #2 candidate: PASS 301.818 ms
+input_01 #3 candidate: PASS 333.692 ms
+input_01 #4 reference: PASS 2084.041 ms
+input_01 #5 reference: PASS 1950.938 ms
+input_01 #6 candidate: PASS 298.091 ms
+input_02 #1 candidate: PASS 151.242 ms
+input_02 #2 reference: PASS 1952.239 ms
+input_02 #3 reference: PASS 1914.953 ms
+input_02 #4 candidate: PASS 134.677 ms
+input_02 #5 candidate: PASS 135.55 ms
+input_02 #6 reference: PASS 1936.4 ms
+input_03 #1 reference: PASS 1973.371 ms
+input_03 #2 candidate: PASS 401.498 ms
+input_03 #3 candidate: PASS 386.0 ms
+input_03 #4 reference: PASS 1982.881 ms
+input_03 #5 reference: PASS 1988.926 ms
+input_03 #6 candidate: PASS 395.161 ms
+input_04 #1 candidate: PASS 280.963 ms
+input_04 #2 reference: PASS 1980.243 ms
+input_04 #3 reference: PASS 1937.358 ms
+input_04 #4 candidate: PASS 300.652 ms
+input_04 #5 candidate: PASS 290.753 ms
+input_04 #6 reference: PASS 1953.058 ms
+input_05 #1 reference: PASS 1972.308 ms
+input_05 #2 candidate: PASS 364.656 ms
+input_05 #3 candidate: PASS 365.591 ms
+input_05 #4 reference: PASS 2014.917 ms
+input_05 #5 reference: PASS 2225.121 ms
+input_05 #6 candidate: PASS 338.011 ms
+input_06 #1 candidate: PASS 259.746 ms
+input_06 #2 reference: PASS 2000.695 ms
+input_06 #3 reference: PASS 1848.264 ms
+input_06 #4 candidate: PASS 290.077 ms
+input_06 #5 candidate: PASS 255.562 ms
+input_06 #6 reference: PASS 1817.743 ms
+input_07 #1 reference: PASS 1887.435 ms
+input_07 #2 candidate: PASS 405.718 ms
+input_07 #3 candidate: PASS 404.035 ms
+input_07 #4 reference: PASS 1937.659 ms
+input_07 #5 reference: PASS 1942.961 ms
+input_07 #6 candidate: PASS 467.865 ms
+input_08 #1 candidate: PASS 414.458 ms
+input_08 #2 reference: PASS 2014.997 ms
+input_08 #3 reference: PASS 2055.283 ms
+input_08 #4 candidate: PASS 460.791 ms
+input_08 #5 candidate: PASS 457.003 ms
+input_08 #6 reference: PASS 2003.017 ms
+input_09 #1 reference: PASS 1966.16 ms
+input_09 #2 candidate: PASS 422.79 ms
+input_09 #3 candidate: PASS 427.061 ms
+input_09 #4 reference: PASS 2000.54 ms
+input_09 #5 reference: PASS 2010.946 ms
+input_09 #6 candidate: PASS 442.596 ms
+{"correctness_passed": 7, "performance_inputs": 9, "performance_passed": 9, "G": 6.151584607323296, "performance_score": 70.7, "score": 70.7, "session_errors": []}

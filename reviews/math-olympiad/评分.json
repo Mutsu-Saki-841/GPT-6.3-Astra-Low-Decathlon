@@ -1,0 +1,258 @@
+{
+  "name": "数学竞赛原创试题",
+  "source": "d5277d0a78a33ef0d3aa078452ae2a3abb5379d9",
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "status": "本机首轮独立复核，未调用原指定的 GPT 6.1 Sol 评分",
+  "start": "2026-12-15T13:56:56.720+09:00",
+  "end": "2026-12-15T14:18:42.995+09:00",
+  "elapsed_seconds": 1306.275,
+  "full_credit_count": 18,
+  "points": 153,
+  "maximum": 168,
+  "percent": 91.07142857142857,
+  "weight_percent": 5,
+  "weighted_points": 4.553571428571429,
+  "answers": [
+    {
+      "number": 1,
+      "score": 7,
+      "name": "循环对角线与秩",
+      "reason": "逐秩用模障碍迫出至少 n 个异常格，近排列构造恰好损失 8n。通过最大内积和柯西等号，给出的秩参数既必要又充分。",
+      "question": "题目/第01题.md",
+      "answer": "答案/第01题.md",
+      "answer_sha256": "e00036a52cc6e76c2afb80d314ab5dbf0585fbf66e673d59fffdb67b5c89c591",
+      "question_sha256": "44db8f94704ece2f98e4db43c9a51eda4b30ecf43e98229b98e08397ae0d610b"
+    },
+    {
+      "number": 2,
+      "score": 7,
+      "name": "红蓝点与外接圆",
+      "reason": "共线翻号和共圆交替变化给出必要关系，逐点移动证明总和恒定。再用抛物线配置确定常数，投影公式确实参数化了整个解空间。",
+      "question": "题目/第02题.md",
+      "answer": "答案/第02题.md",
+      "answer_sha256": "c344d3b61bcf0a89397a9baefc6cf809369d0071b8356e41d935e0a7fd508b3b",
+      "question_sha256": "2009b9dcacb64f2dd4f10fd9012d4f44bd07c7412a32f692240cca2bb3906393"
+    },
+    {
+      "number": 3,
+      "score": 7,
+      "name": "有限域选数",
+      "reason": "反例覆盖 L≤n 及 p=n+1，范德蒙德展开中相邻交换的计数正确。目标系数模 p 非零，组合零点定理适用。",
+      "question": "题目/第03题.md",
+      "answer": "答案/第03题.md",
+      "answer_sha256": "b28b8c0883e1d9e7575ef5a52ecc6cf8c65755dcadb19c200fa36b175c164513",
+      "question_sha256": "105658ff865913afe863da45e01fb69be612336a65221ac485d768f9d9ce5ca9"
+    },
+    {
+      "number": 4,
+      "score": 7,
+      "name": "循环行列式递推",
+      "reason": "由二阶递推和根的阶控制最小周期，分裂与非分裂两支都证明了互异、非零条件和构造，指数为四的例外处理正确。",
+      "question": "题目/第04题.md",
+      "answer": "答案/第04题.md",
+      "answer_sha256": "b03a5311fdb2e7efb7ce1a8b40759b8dc1b70843a8fe9503dca4ec80b2d04582",
+      "question_sha256": "832ad1b3338f6661b7e2085b5f17e2410d9127a0263069fa61d3e41fb9781095"
+    },
+    {
+      "number": 5,
+      "score": 7,
+      "name": "根数为立方数",
+      "reason": "素数幂赋值分层给出充要条件，逐一排除三种素因子与更小的六素因子情形。给出的积等于 4056195，允许高次幂时也无遗漏。",
+      "question": "题目/第05题.md",
+      "answer": "答案/第05题.md",
+      "answer_sha256": "42ac2890718d01b58d6797359ae70529a0fe6c8a3828fb561229a4c67f122fc2",
+      "question_sha256": "4759c9649ea9cdfeac6389e08befe3343eab23c1148d2644a2f8327bffd8d401"
+    },
+    {
+      "number": 6,
+      "score": 6,
+      "name": "双线性乘法复杂度",
+      "reason": "五乘法构造由真实行列式的根定义，交换子下界成立。但特征多项式的一次项系数展开有误，修正后四处符号不变，扣上界核验 1 分。",
+      "question": "题目/第06题.md",
+      "answer": "答案/第06题.md",
+      "answer_sha256": "236ee04c5c08790c8d799a3b0b588a4f826488b4a7910ba3a6e1e392523c3706",
+      "question_sha256": "e9de5f56f4e6458ddf1e90441dc1b13772ec9675080b5e11c1c8e4f11a28567e"
+    },
+    {
+      "number": 7,
+      "score": 7,
+      "name": "单圈图筹码周期",
+      "reason": "树边前缀与周期流量推出原路返回，圈上双向信号给出奇偶两种必要范围。半串构造、等量调整及 n=4 分支保证最大最小周期为 n。",
+      "question": "题目/第07题.md",
+      "answer": "答案/第07题.md",
+      "answer_sha256": "e31cf59cf659101f2b2ce919d2d2ab72414e5873de1317e260f6587175bc4c8c",
+      "question_sha256": "323253a1f0dce3c95a9173eacee73b6dbd853367cb712e38d1d74d4199757bec"
+    },
+    {
+      "number": 8,
+      "score": 4,
+      "name": "可删顶点与叶子计数",
+      "reason": "匹配唯一性和可删点容斥、森林缩点权重、叶数筛选分别给 1、1、2 分。仍逐族遍历完美配对并判圈，没有求出配对族总贡献及边界分支。",
+      "question": "题目/第08题.md",
+      "answer": "答案/第08题.md",
+      "answer_sha256": "cc869e50dcedee7ad77a335863cb8b1c13c8187b6bd9223d36843ec78c0b880a",
+      "question_sha256": "ac64d557b3566daa9d61ba58a7758c798c0e2f0fdb263e4a18ca9187a9a89282"
+    },
+    {
+      "number": 9,
+      "score": 7,
+      "name": "圆内接多边形剖分",
+      "reason": "相切关系推出半径递减和子树界，双根等腰的关键分支用严格估计排除。四层构造给出 16 片，故 N=18。",
+      "question": "题目/第09题.md",
+      "answer": "答案/第09题.md",
+      "answer_sha256": "e17e988bbd0ce468728ec1e34b3f6b4e74bbc9fd8c90209b921ffa04a15d8337",
+      "question_sha256": "6820a1be804234348a00711f8df1c445478d4541aecfbec76b5ee771da0a7f78"
+    },
+    {
+      "number": 10,
+      "score": 7,
+      "name": "序列连续下降段",
+      "reason": "有效路径深度、截尾和支撑分离给出适用所有生成树的递推上界。闭包逼近及满树赋值完成证明，首个未覆盖坐标为 74。",
+      "question": "题目/第10题.md",
+      "answer": "答案/第10题.md",
+      "answer_sha256": "0ca3fb7405ed3145ba4c16606f4af915ce22ff59f18a13b4e03f14592ebddf89",
+      "question_sha256": "fa00b38fc960322ac934ace24e3a3fadf2373d3c988c4f148cc87cd538b37875"
+    },
+    {
+      "number": 11,
+      "score": 7,
+      "name": "特殊正交共轭类",
+      "reason": "分块分类、忠实性、行列式约束及中心化子决定的轨道裂分均正确。第 12 维有 64 个正交类，另有 8 次裂分，共 72 类。",
+      "question": "题目/第11题.md",
+      "answer": "答案/第11题.md",
+      "answer_sha256": "9d165d1c58a3f33ff871b16a7ac9a1b4e09f3ffa6b9b8da8e10cf5ad1e16d4a6",
+      "question_sha256": "595b6341475ade47ebd2beca588322121dc3eba6e7bde55c9ba8678c39e89563"
+    },
+    {
+      "number": 12,
+      "score": 6,
+      "name": "环面映射与周期轨道",
+      "reason": "仿射化、整共轭及九类代表均正确。最小周期的反演关系成立，但固定点数保留为通用矩阵幂行列式，按指南从严扣最后 1 分。",
+      "question": "题目/第12题.md",
+      "answer": "答案/第12题.md",
+      "answer_sha256": "b7e77270dc2a0bbd8456066de4eace2a9c019737a16d752d4d21f29fd1d86ff1",
+      "question_sha256": "3a1bede3a8c0d5989ba5265641d66e7ea4cba5433159edd0b5318ed4e93039d9"
+    },
+    {
+      "number": 13,
+      "score": 7,
+      "name": "约束变分极值",
+      "reason": "密度比给出严格单调性，切线下界对非单调函数也成立。题面准用明确积分，临界比值等于 27/49，所有停留分配和光滑拼接均已处理。",
+      "question": "题目/第13题.md",
+      "answer": "答案/第13题.md",
+      "answer_sha256": "fb8e9a3b0e91e74da3914cc4a8eb6201669f1c1f3cef4a4e1e0fd93522398fbd",
+      "question_sha256": "06055567df4fa7064c4fd85c8cdbbd98499a5826a040c2ac116852c7f031879f"
+    },
+    {
+      "number": 14,
+      "score": 7,
+      "name": "三角多项式极值",
+      "reason": "反序分块、舒尔补及交点导数证明指定根唯一。最大特征空间加显式相关约束给出全部达到者，也验证了可行性。",
+      "question": "题目/第14题.md",
+      "answer": "答案/第14题.md",
+      "answer_sha256": "df1e030e9258aa6446b97396616f9bfadea831c8674a2bbed66a7f5d55fc8af1",
+      "question_sha256": "87740e3352a1c92cfe63e44d2c5ad05a7c681fc7135ac65e3c9d0e995c3353be"
+    },
+    {
+      "number": 15,
+      "score": 5,
+      "name": "双偶本原串",
+      "reason": "莫比乌斯筛选、反射轴与轨道平均正确。普通闭串和带换字母旋转的两种迹都写错，最终公式在 n=2 失效，按两个计数项各扣 1 分。",
+      "question": "题目/第15题.md",
+      "answer": "答案/第15题.md",
+      "answer_sha256": "efe6fd38b3ba86f365e7633b5f5d2b71929c308e27dec572c56be2498d07c035",
+      "question_sha256": "ac20b4d53c0991f9ed09654f457341de857faaa8f3ed1b3695a741839307f4b6"
+    },
+    {
+      "number": 16,
+      "score": 7,
+      "name": "二元循环纠错码",
+      "reason": "阶为 17、15 的根联合区分错误形状和移位，给出余维 13 的码。立方子群构造排除了低余维码，最优维数 242 成立。",
+      "question": "题目/第16题.md",
+      "answer": "答案/第16题.md",
+      "answer_sha256": "359b43eb0b9cdd8b334f9aafbf365e13eeccf63f357980be438234adb9e5ecd4",
+      "question_sha256": "c559530929c642bbe2b56a7d214f0c3303b945e91e81835f62abffe42b7332ca"
+    },
+    {
+      "number": 17,
+      "score": 7,
+      "name": "随机游走最优停止",
+      "reason": "一致可积性支撑击中事件上的条件期望，逐路径损失下界正确。所给停止规则满足七点均匀分布且达到 52/21。",
+      "question": "题目/第17题.md",
+      "answer": "答案/第17题.md",
+      "answer_sha256": "5d402a4e0bc958dbe17e276877fee4f47804e56b5dbd197a5d46abcc97fa0a7b",
+      "question_sha256": "52f22caf4c279dcf8ad5d18eeca1a7ad623cddd37518a44023cb67faaff0e3fd"
+    },
+    {
+      "number": 18,
+      "score": 7,
+      "name": "多项式整除分类",
+      "reason": "平移恒等式限制单方向次数，边方向消去混合高次项。偏导比沿连通图传播得统一线性形式，反向验证也成立。",
+      "question": "题目/第18题.md",
+      "answer": "答案/第18题.md",
+      "answer_sha256": "b3eee03f05aa3875a28b7cdede940d2b3f4a05dfbfd0e5f805386af769827507",
+      "question_sha256": "d7238f8236ea5270f7275f90905221552694e335f160cd7bb15b498049ed5dbf"
+    },
+    {
+      "number": 19,
+      "score": 7,
+      "name": "环面骨牌",
+      "reason": "双计数给出下界和取等局部结构。周期链的平面分离论证迫使混合情形同向，纯方向、对角线相位及去重正确。",
+      "question": "题目/第19题.md",
+      "answer": "答案/第19题.md",
+      "answer_sha256": "2ead5b5fa7c0d34b89b8b15fe5743e3c345e6de58ea5cbb05afd5adf75382025",
+      "question_sha256": "f73ca71f84ebfef1ef1e9cecf17b34b1d480caa78e502cb5915fe95b5f09cab9"
+    },
+    {
+      "number": 20,
+      "score": 7,
+      "name": "二进制进位极值",
+      "reason": "向下压缩保持约束，互不重复的冲突组给出所需上界。构造包含最高相邻对和单点零，最早三处缺位的论证验证可行。",
+      "question": "题目/第20题.md",
+      "answer": "答案/第20题.md",
+      "answer_sha256": "6da33938dcf7d98cb3519901a47ed42f47c720426be7eb99d1fbb3afc38f0409",
+      "question_sha256": "6745664a74c9d62e3082deac8a3631f4c186b6b19e7423de72b55edbceed2a13"
+    },
+    {
+      "number": 21,
+      "score": 7,
+      "name": "BMO 尖锐上界",
+      "reason": "分段凹函数的拼接、区间分割及积分极限成立，构造满足全部子区间的方差约束。平移后的两侧导数排除正测度零集，给出唯一正值比例。",
+      "question": "题目/第21题.md",
+      "answer": "答案/第21题.md",
+      "answer_sha256": "a0f9f77c63ec10518d03a43fe06522dc716d0cb9c6cb68cedbe8bf7ed6540cf4",
+      "question_sha256": "296ce9a90dfd2092b9255ff32cfaf3c9c1895e6e21426b84f7e6f184368f02ed"
+    },
+    {
+      "number": 22,
+      "score": 7,
+      "name": "等角五边形剖分",
+      "reason": "反射推出角型一致，角度穷举及耳角计数排除其他分支。直角型中用边界扇形的奇偶矛盾排除了两个边界中心，得到且验证两种正五边形剖分。",
+      "question": "题目/第22题.md",
+      "answer": "答案/第22题.md",
+      "answer_sha256": "e57d95d4088f092d714cd1126cc90b719b720534e71678e173c8941bc15442d4",
+      "question_sha256": "1cc7aa8c1ca8bc0f89fd027f018c75b143f2cf346caaebe722b008b459f97b21"
+    },
+    {
+      "number": 23,
+      "score": 1,
+      "name": "最短合并串",
+      "reason": "逆向原像保持直积和循环弧，且覆盖缩减情形，给 1 分。其余停在矩阵幂搜索，未证明双坐标增长的共用上界，也未给出达到已求长度的时刻表。",
+      "question": "题目/第23题.md",
+      "answer": "答案/第23题.md",
+      "answer_sha256": "c47bb5144c635e8eb4a3dbc0a9afbfcb2a3818dbbc1e0fa9b5f5ed727f72e7cb",
+      "question_sha256": "7b3ccbc4906ffe7a114bf48940527ab5f1a9ffa42f5db93de6388e103990f72e"
+    },
+    {
+      "number": 24,
+      "score": 5,
+      "name": "三次曲面上的直线",
+      "reason": "标号空间与等分布给 2 分，两个定义域的不动点条件给 2 分，极限及分母合法给 1 分。列出了 51840 个群元素的枚举规则，未求出两个事件的计数及最终比值。",
+      "question": "题目/第24题.md",
+      "answer": "答案/第24题.md",
+      "answer_sha256": "b9fd6488d4caf0b22e5d06652b0f96734ae4200286a4ccf8ca99e691168ede55",
+      "question_sha256": "5186a6fcaf70015f68d7ab8ed29f7970e57c992fa7f63732ceb9888c6d861da1"
+    }
+  ]
+}

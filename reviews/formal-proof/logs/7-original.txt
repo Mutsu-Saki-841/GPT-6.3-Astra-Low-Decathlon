@@ -1,0 +1,2 @@
+$BENCH\review\lean-20261215-135656\Problem7.lean:21:10: warning: `mul_lt_one_of_nonneg_of_lt_one_left` has been deprecated: No replacement, use constituent lemmas from proof.
+'problem7' depends on axioms: [propext, Classical.choice, Quot.sound]

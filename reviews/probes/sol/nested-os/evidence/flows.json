@@ -1,0 +1,95 @@
+[
+  [
+    "data-and-views",
+    {
+      "errors": {
+        "A1": "组",
+        "B1": "值",
+        "A2": "甲",
+        "B2": "10",
+        "A3": "乙",
+        "B3": "20",
+        "C1": "#DIV/0!",
+        "C2": "#REF!",
+        "C3": "#循环!",
+        "C4": "#循环!"
+      },
+      "first": [
+        {
+          "A": "组",
+          "B": "值"
+        },
+        {
+          "A": "甲",
+          "B": "10"
+        },
+        {
+          "A": "乙",
+          "B": "20"
+        }
+      ],
+      "firstVersion": 2,
+      "queued": 1,
+      "still": [
+        {
+          "A": "组",
+          "B": "值"
+        },
+        {
+          "A": "甲",
+          "B": "10"
+        },
+        {
+          "A": "乙",
+          "B": "20"
+        }
+      ],
+      "after": [
+        {
+          "A": "组",
+          "B": "值"
+        },
+        {
+          "A": "甲",
+          "B": "37"
+        },
+        {
+          "A": "乙",
+          "B": "20"
+        }
+      ],
+      "version": 3,
+      "line": true,
+      "forwardedTime": 7,
+      "snapshotBoundary": {
+        "same": true,
+        "independent": true
+      },
+      "sourceAfterClose": true,
+      "fileCopy": "one",
+      "newApp": "<button  data-c=\"add\" data-a=\"\" >count 1</button>"
+    }
+  ],
+  [
+    "browser",
+    {
+      "inspect": [
+        {
+          "windowId": "w2",
+          "systemId": "outer",
+          "tabId": "tab1",
+          "url": "https://example.com/",
+          "loadState": "loaded",
+          "title": "Example Domain"
+        }
+      ],
+      "webviews": [
+        {
+          "url": "https://example.com/",
+          "title": "Example Domain",
+          "loading": false
+        }
+      ]
+    }
+  ]
+]

@@ -1,0 +1,28 @@
+{
+  "setup": [
+    "inner-1",
+    "inner-2"
+  ],
+  "transfers": [
+    "B",
+    "A"
+  ],
+  "dialog": "覆盖 /Documents/Alpha.txt？",
+  "modules": {
+    "trash": "B",
+    "recovered": "B",
+    "note": "评分测试",
+    "name": "评测桌面"
+  },
+  "alert": [
+    "倒计时结束",
+    "文件操作完成",
+    "文件操作完成",
+    "已接收 Beta.txt"
+  ],
+  "persist": [
+    "评分测试",
+    "评测桌面",
+    "#8055d2"
+  ]
+}

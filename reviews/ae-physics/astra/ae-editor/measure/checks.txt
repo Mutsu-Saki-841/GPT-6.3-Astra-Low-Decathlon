@@ -1,0 +1,19 @@
+window.checks=()=>{
+let projects={},images={},R={projects,images}
+function init(){C=composition();C.w=640;C.h=360;P={name:'测例',comps:[C]};S=[];t=.5;cache.clear();lastCamera=null;settings=false}
+const pix=(ctx,x=320,y=180)=>Array.from(ctx.getImageData(x,y,1,1).data),get=(s=t)=>render(C,s),snap=(k,c=get())=>{projects[k]=snapshot();images[k]=c.canvas.toDataURL();return c},diff=(x,y)=>{let a=x.getImageData(0,0,640,360).data,b=y.getImageData(0,0,640,360).data;let n=0;for(let i=0;i<a.length;i+=4)if(a[i]!=b[i]||a[i+1]!=b[i+1]||a[i+2]!=b[i+2]||a[i+3]!=b[i+3])n++;return n}
+init()
+let m=layer('矩形','蒙版',{fill:'#ff0000',opacity:50});m.show=false
+let l=layer('矩形','内容',{fill:'#00ff00'});l.matte=m.id
+R.matte={};for(let mode of ['Alpha','亮度','Alpha 反转','亮度反转']){l.maskMode=mode;R.matte[mode]=pix(get())}
+l.matte='';m.show=true;l.v.opacity=50;R.blend={};for(let b of ['正常','相加','滤色','正片叠底','叠加']){l.blend=b;R.blend[b]=pix(get())}
+init();let r=layer('矩形','父级',{pos:[280,180,0]});r.show=false;key(r,'pos',[0,[180,180,0]],[1,[460,180,0]])
+let x=layer('矩形','动画半透明',{pos:[0,0,0],opacity:62});x.parent=r.id;x.masks=[{type:'椭圆',k:'m'}];x.v.m=[170,110];x.v.mf=10;S=[x.id]
+snap('pre');let seconds=[0,.3,.5,1],before=seconds.map(get);precompose();R.pre=seconds.map((s,i)=>diff(before[i],get(s)))
+let z=C.layers.find(l=>l.type=='预合成');z.mapping=true;key(z,'remap',[0,1,'线性'],[1,0,'线性']);R.backwards=[diff(get(0),before[3]),diff(get(1),before[0])];delete z.keys.remap;z.v.remap=.3;R.still=diff(get(0),get(1))
+init();let base=layer('矩形','底',{opacity:50});let adj=layer('调整','调整',{f:50});adj.fx=[{type:'亮度',k:'f'}];R.adjust=pix(get());adj.show=false;R.noadjust=pix(get())
+init();let b=layer('矩形','动',{size:[22,40]});key(b,'pos',[0,[50,180,0],'线性'],[1,[590,180,0],'线性']);b.blur=true;C.angle=360;C.phase=-180;let still=layer('矩形','静',{size:[22,40],pos:[320,100,0]});let span=(img,y)=>{let a=[];for(let i=0;i<640;i++)if(pix(img,i,y)[3])a.push(i);return [a[0],a.at(-1)]};R.motion=[];for(let [en,phase] of [[false,-180],[true,-180],[true,0]]){C.blur=en;C.phase=phase;let c=get();R.motion.push([span(c,180),span(c,100)])}
+init();let back=layer('三维几何','底板',{pos:[320,180,-90],depth:12,size:[720,400],fill:'#77aaee'}),hole=layer('路径','孔板',{pos:[320,180,45],fill:'#dd6655',path:[[-110,-100],[110,-100],[110,100],[-110,100]],h:[[-40,-40],[-40,40],[40,40],[40,-40]],depth:49,bevel:6});hole.contours=['h'];hole.three=true;let sun=layer('灯光','光',{pos:[65,75,395],intensity:2.5});sun.light='平行光';const cam=layer('摄像机','镜头',{focus:420});S=[hole.id]
+let image=snap('hole');R.hit=[pick(320,180)?.name,pick(402,180)?.name];let a=mesh(hole,t,C);a.geometry.computeBoundingBox();R.mesh=[a.geometry.attributes.position.count,a.geometry.boundingBox];hole.cast=false;R.shadow=diff(image,snap('plain'));hole.cast=true;hole.v.ry=38;cam.v.aperture=12;let dep=snap('focus');cam.v.aperture=0;let c=snap('shadow');R.focus=diff(dep,c);hole.v.metal=0;hole.v.rough=1;R.mat=diff(c,get());hole.v.opacity=0;get();R.transparentPick=pick(395,180)?.name
+init();let col=layer('三维几何','地面',{pos:[320,250,0],depth:140,size:[500,24],fill:'#4488aa'});let p=layer('粒子','测试粒子',{rate:180,pos:[320,65,0],speed:40,gravity:950,life:2,drag:0,bounce:.9,secondary:2,width:5,trail:.25});p.collider=col.id;t=.85;S=[p.id];let stat=()=>{cache.clear();let a=emitterParts(p,t,C);return {n:a.length,hits:a.filter(o=>o.hit).length,up:a.filter(o=>o.v.y<0).length,maxY:Math.max(...a.map(o=>o.r.y)),maxTrail:Math.max(...a.map(o=>o.path.length))}};R.bounce=stat();snap('particles');p.v.secondary=0;R.noSecondary=stat();p.collider='';R.noCollision=stat();p.collider=col.id;key(col,'pos',[0,[320,300,0],'线性'],[1,[320,160,0],'线性']);R.moving=stat();p.emitters=[{source:col.id,id:uid(),surface:'曲线',seed:2}];R.extra=stat()
+return R}

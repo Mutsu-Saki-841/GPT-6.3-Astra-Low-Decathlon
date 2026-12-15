@@ -1,0 +1,10 @@
+{
+  "compile_s": 9.511190499993972,
+  "cpus": "16-27",
+  "command": "\"$BENCH\\setup4\\cuda\\bin\\nvcc.exe\" -O3 -std=c++17 -arch=sm_89 -Xcompiler \"/O2 /utf-8 /Zc:preprocessor\"  -o built.exe grader.cu solution.cu",
+  "baseline": {
+    "compile_s": 7.682728399988264,
+    "cpus": "16-27",
+    "command": "\"$BENCH\\setup4\\cuda\\bin\\nvcc.exe\" -O3 -std=c++17 -arch=sm_89 -Xcompiler \"/O2 /utf-8 /Zc:preprocessor\"  -o built.exe grader.cu solution.cu"
+  }
+}

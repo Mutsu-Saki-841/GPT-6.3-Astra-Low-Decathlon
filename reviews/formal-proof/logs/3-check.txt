@@ -1,0 +1,3 @@
+'problem3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'problem3' depends on axioms: [propext, Classical.choice, Quot.sound]
+problem3 : ∀ (f : ℤ[X]), (∀ (n : ℕ), 0 ≤ f.coeff n ∧ f.coeff n ≤ 9) → Prime (eval 10 f) → Irreducible f

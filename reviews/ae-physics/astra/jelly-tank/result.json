@@ -1,0 +1,337 @@
+{
+  "task": "果冻冲击与造浪水槽",
+  "review": "按原题及官方评分表独立实评，未合并其他评委，未打折",
+  "total": 83.7,
+  "max_score": 100,
+  "categories": [
+    {
+      "name": "现象形态与运动层次",
+      "max_score": 44,
+      "score": 34.6
+    },
+    {
+      "name": "材质与光影",
+      "max_score": 17,
+      "score": 14.3
+    },
+    {
+      "name": "作用关系",
+      "max_score": 27,
+      "score": 23.5
+    },
+    {
+      "name": "演示与交付",
+      "max_score": 12,
+      "score": 11.3
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "name": "接触压陷与包裹",
+      "category": "现象形态与运动层次",
+      "max_score": 5,
+      "score": 4.6,
+      "reason": "从浅凹到球体大半没入、四周边缘隆起的过程清楚，最深时球面与坑沿的接触线略生硬。",
+      "evidence": [
+        "frames/jelly-center-5.jpg",
+        "frames/jelly-center-9.jpg"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "整体大变形",
+      "category": "现象形态与运动层次",
+      "max_score": 8,
+      "score": 6.8,
+      "reason": "压陷时侧面鼓宽、偏击后上部倾斜滑移，默认正中采样的体积比接近 1，但整块压扁、拉长和翻倒的幅度弱于局部凹陷。",
+      "evidence": [
+        "frames/jelly-center-9.jpg",
+        "frames/jelly-offset-8.jpg",
+        "measure/metrics.json"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "振荡传播与回弹层次",
+      "category": "现象形态与运动层次",
+      "max_score": 5,
+      "score": 4.1,
+      "reason": "坑沿、侧面与底部先后恢复，连击时左右形变接续可辨，局部振动传遍全体及相互抵消的层次较弱。",
+      "evidence": [
+        "frames/jelly-center-10.jpg",
+        "frames/jelly-center-12.jpg",
+        "frames/jelly-multi-11.jpg"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "开裂与碎块",
+      "category": "现象形态与运动层次",
+      "max_score": 5,
+      "score": 4.1,
+      "reason": "末击从受力区打开裂口，四块落地后仍会弯折晃动，但从完整表面到分块很快，裂纹逐步扩展不明显。",
+      "evidence": [
+        "frames/jelly-multi-15.jpg",
+        "frames/jelly-multi-17.jpg",
+        "frames/jelly-multi-21.jpg"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "入水飞溅",
+      "category": "现象形态与运动层次",
+      "max_score": 6,
+      "score": 4.0,
+      "reason": "入水能看到凹坑、短水冠、飞滴和水下气泡，但白色颗粒较均匀，回落水滴引发的次级涟漪难以独立辨认。",
+      "evidence": [
+        "frames/tank-full-3.jpg",
+        "frames/tank-full-4.jpg",
+        "frames/tank-full-6.jpg"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "波浪发展与破碎",
+      "category": "现象形态与运动层次",
+      "max_score": 12,
+      "score": 8.6,
+      "reason": "活塞前浪峰逐渐增高、前倾并翻落，破碎后有飞沫和回流，但大浪集中在近端，远端拍壁反射与越坡不够清楚，白水偏零散。",
+      "evidence": [
+        "frames/tank-full-34.jpg",
+        "frames/tank-full-56.jpg",
+        "frames/tank-full-66.jpg",
+        "frames/tank-full-73.jpg"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "余波收敛",
+      "category": "现象形态与运动层次",
+      "max_score": 3,
+      "score": 2.4,
+      "reason": "碎块余振明显衰减，停机后高浪和白沫消退，最后一秒水面仍有局部凸起和小幅波动。",
+      "evidence": [
+        "frames/jelly-multi-32.jpg",
+        "frames/tank-full-78.jpg",
+        "frames/tank-full-94.jpg"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "果冻透光",
+      "category": "材质与光影",
+      "max_score": 5,
+      "score": 4.5,
+      "reason": "球沉入后能隔着果冻看到暗色轮廓，高光顺凹坑和裂面改变，厚处红色略饱和，内部层次有所压缩。",
+      "evidence": [
+        "frames/jelly-center-8.jpg",
+        "frames/jelly-multi-17.jpg"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "重球材质",
+      "category": "材质与光影",
+      "max_score": 2,
+      "score": 1.9,
+      "reason": "深色金属球有明确的亮带和环境反射，与软体的透光轮廓形成清晰反差。",
+      "evidence": [
+        "frames/jelly-center-3.jpg",
+        "frames/jelly-center-24.jpg"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "水体质感",
+      "category": "材质与光影",
+      "max_score": 5,
+      "score": 3.7,
+      "reason": "水面起伏伴随折射、亮边和水下染色，槽底光纹可见，但浪体内外层次偏淡，白沫近看像亮色小珠。",
+      "evidence": [
+        "frames/tank-full-4.jpg",
+        "frames/tank-full-66.jpg"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "玻璃外观",
+      "category": "材质与光影",
+      "max_score": 1,
+      "score": 0.8,
+      "reason": "透明槽体的上沿、立边与刻度清楚，正面反射较弱，玻璃厚度主要靠边线体现。",
+      "evidence": [
+        "frames/tank-full-0.jpg",
+        "frames/tank-full-51.jpg"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "光照塑形",
+      "category": "材质与光影",
+      "max_score": 4,
+      "score": 3.4,
+      "reason": "两场都用明亮背景和柔和接触阴影，球体与果冻的体积清楚，水下背光和槽壁的阴影变化偏浅。",
+      "evidence": [
+        "frames/jelly-multi-19.jpg",
+        "frames/tank-full-44.jpg"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "重球接触反应",
+      "category": "作用关系",
+      "max_score": 6,
+      "score": 5.1,
+      "reason": "同质量同高度下调软使球心最低采样高度从 1.85 降到 0.525，偏击能滑落，正中会反弹，但不同接触状态的回弹速度有趋同现象。",
+      "evidence": [
+        "measure/hard5.jpg",
+        "measure/soft5.jpg",
+        "measure/metrics.json"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "密度与浮沉",
+      "category": "作用关系",
+      "max_score": 4,
+      "score": 3.9,
+      "reason": "入水 3 秒橙黄紫球心均高分别为 1.822、1.204、0.350，反转两端密度后变为 0.417、1.202、1.843，浮沉方向和中层悬浮均明确。",
+      "evidence": [
+        "measure/tank3.jpg",
+        "measure/inverted3.jpg",
+        "measure/metrics.json"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "造浪源响应",
+      "category": "作用关系",
+      "max_score": 2,
+      "score": 2.0,
+      "reason": "水面随可见推板推出而升高，停机后推板行程归零且只剩余波。",
+      "evidence": [
+        "frames/tank-full-16.jpg",
+        "frames/tank-full-45.jpg",
+        "measure/metrics.json"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "分层运动与水流推动",
+      "category": "作用关系",
+      "max_score": 7,
+      "score": 5.5,
+      "reason": "浮球随峰抛起、中层球往复和底球横移均可见，64 球相对空槽有整体抬水，但底层离底及单球反推局部水面的效果较弱。",
+      "evidence": [
+        "frames/tank-full-48.jpg",
+        "frames/tank-full-68.jpg",
+        "measure/bulk.json",
+        "measure/zero.json"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "刚体接触响应",
+      "category": "作用关系",
+      "max_score": 4,
+      "score": 3.3,
+      "reason": "偏击球滑下后撞动紫色果冻，碎块和球会分开转向，槽内球群也有碰撞，密集碎块接触处偶见轮廓交叠。",
+      "evidence": [
+        "frames/jelly-offset-11.jpg",
+        "frames/jelly-multi-19.jpg",
+        "frames/tank-full-49.jpg"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "参数响应",
+      "category": "作用关系",
+      "max_score": 4,
+      "score": 3.7,
+      "reason": "增加质量会加深压陷，降低抗裂强度能从完整变为四块，振幅和频率改变推板节律与破碎程度，细微的振荡周期变化较难辨认。",
+      "evidence": [
+        "measure/metrics.json",
+        "measure/lowwave11.jpg",
+        "measure/tankwave11.jpg",
+        "measure/rapidwave11.jpg"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "演示编排",
+      "category": "演示与交付",
+      "max_score": 4,
+      "score": 3.5,
+      "reason": "正中、连击、偏击和风浪各为 5.8、6.6、5、19 秒，均在上限内且开场有动作，连击慢放清楚，风浪最强处停留稍短。",
+      "evidence": [
+        "sheet0.jpg",
+        "sheet1.jpg",
+        "sheet3.jpg",
+        "sheet6.jpg"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "演示镜头与取景",
+      "category": "演示与交付",
+      "max_score": 2,
+      "score": 1.8,
+      "reason": "接触区和裂口接近画面中心，水槽三种颜色与高度可读，连击后续落球短暂出上沿，最高浪峰也贴近顶边。",
+      "evidence": [
+        "frames/jelly-center-9.jpg",
+        "frames/jelly-multi-16.jpg",
+        "frames/tank-full-67.jpg"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "演示控制",
+      "category": "演示与交付",
+      "max_score": 2,
+      "score": 2.0,
+      "reason": "实测三种冲击、场景切换、暂停、继续、四分之一速、重置及造浪启停可用，再次释放后球数从 16 增至 32。",
+      "evidence": [
+        "initial.jpg",
+        "measure/controls.json",
+        "measure/second.json"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "视频导出",
+      "category": "演示与交付",
+      "max_score": 2,
+      "score": 2.0,
+      "reason": "四段可独立复位并按帧推进，5 与 10 fps 的首中尾画面一致，导出隐藏界面且适配 4K 窗口，结束恢复控制面板。",
+      "evidence": [
+        "preview.json",
+        "restored.jpg",
+        "4k.jpg"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "音效",
+      "category": "演示与交付",
+      "max_score": 2,
+      "score": 2.0,
+      "reason": "撞击、回弹、开裂、刚体碰撞、入水和造浪均实际启动对应的振荡器或噪声节点，关闭声音后再次放球没有新增声音节点。",
+      "evidence": [
+        "measure/metrics.json",
+        "measure/second.json"
+      ]
+    }
+  ],
+  "summary": "正中能吞住大半颗球，连击后四块还会弹动。近端浪峰翻落很清楚，到了远壁，拍击、回落和反射就难以分辨了。",
+  "files_sha256": {
+    "fluid.js": "7df5d3a020a9437bd4df545571410cc8554842595ecee59a3c0744502f165a3f",
+    "index.html": "3ff69d39375d65036fa2c6b14980574b295b76c383b424d2561f64f35cd9d59f",
+    "lab.js": "80bdc15883b09ff8307e6333a56cae1bf087e9cdd3495b227b80cd83e5980cfe",
+    "skin.js": "ee37e7af429d1cc7a71ad92c2a2002bef4964569dffd223b3f296c5f2667ac94",
+    "surface.js": "2903b413540efeeacbbe971d797cfb711e4f53e1a94abf63ceb8722d7792c54c",
+    "three-LICENSE": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+    "three.core.js": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+    "three.module.js": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341"
+  }
+}

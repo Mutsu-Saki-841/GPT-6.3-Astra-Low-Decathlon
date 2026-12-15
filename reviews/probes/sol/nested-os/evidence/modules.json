@@ -1,0 +1,83 @@
+[
+  [
+    "modules",
+    {
+      "lowBudget": {
+        "count": 133,
+        "remaining": 1,
+        "used": 12,
+        "grant": 12
+      },
+      "cap": {
+        "count": 142,
+        "previous": 133,
+        "cap": 2
+      },
+      "storage": "存储不足",
+      "messageQuota": "内存不足",
+      "isolatedError": {
+        "error": "boom",
+        "system": "running",
+        "other": "running"
+      },
+      "restored": {
+        "counter": 26802,
+        "expected": 26802
+      },
+      "repeat": true,
+      "fork": [
+        "inner-1",
+        "inner-4",
+        "inner-5"
+      ],
+      "selfCompiler": "123",
+      "replacedApp": "<button  data-c=\"add\" data-a=\"\" >count 0</button>",
+      "wmOrder": [
+        "w2",
+        "w8",
+        "w9",
+        "w11"
+      ],
+      "formulas": {},
+      "chartFirst": {
+        "data": [
+          {
+            "A": "",
+            "B": ""
+          },
+          {
+            "A": "",
+            "B": ""
+          },
+          {
+            "A": "",
+            "B": ""
+          }
+        ],
+        "ver": 0
+      },
+      "queued": 1,
+      "chartNext": {
+        "data": [
+          {
+            "A": "",
+            "B": ""
+          },
+          {
+            "A": "",
+            "B": ""
+          },
+          {
+            "A": "",
+            "B": ""
+          }
+        ],
+        "ver": 0
+      }
+    }
+  ],
+  [
+    "screenshot",
+    "page.screenshot: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  ]
+]

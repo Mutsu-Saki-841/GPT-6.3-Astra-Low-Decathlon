@@ -1,0 +1,6 @@
+# Preserve exact bytes for submitted and graded files.
+* -text
+*.bin binary
+*.png binary
+*.jpg binary
+*.webp binary
